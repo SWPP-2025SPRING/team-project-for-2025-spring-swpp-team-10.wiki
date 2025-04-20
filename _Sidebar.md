@@ -4,3 +4,4 @@
 ### 회의록
 * [0323 회의록](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/0320-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 * [0330 회의록](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/0330-%ED%9A%8C%EC%9D%98%EB%A1%9D)
+* [0406 회의록](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/0406-%ED%9A%8C%EC%9D%98%EB%A1%9D)

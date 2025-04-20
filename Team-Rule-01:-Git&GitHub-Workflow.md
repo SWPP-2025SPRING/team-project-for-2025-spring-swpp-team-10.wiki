@@ -28,7 +28,7 @@ git checkout -b feature/player-boost
 2. feature 브랜치와 main 브랜치의 diff가 너무 커지지 않도록 자주 병합할 것!
 
 
-# 📝 2. Commit Rule
+# 📝 Commit Rule
 
 - **형식**: `[태그] 기능 요약`
 - 기본적으로 명확하고 일관된 메시지를 작성

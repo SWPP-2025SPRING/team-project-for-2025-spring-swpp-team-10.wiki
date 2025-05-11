@@ -9,7 +9,7 @@
 * [0420 회의록](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/0420-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 * [0424 회의록](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/0424-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 * [0427 회의록](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/0427-%ED%9A%8C%EC%9D%98%EB%A1%9D)
-* [0505 회의록]
+* [0505 회의록](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/0505-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 * [0510 회의록]
 
 ### 제출 문서

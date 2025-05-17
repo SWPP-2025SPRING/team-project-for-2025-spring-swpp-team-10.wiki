@@ -10,6 +10,7 @@
 |--------|------|
 | `main` | 안정된 코드, 배포 및 데모 용도 |
 | `feature/*` | 기능 개발용 브랜치 (단명, 빠르게 머지) |
+| `asset/*` | 에셋 추가용 브랜치 (PR 즉시 머지) |
 
 ## Branching Strategy: 브랜치 네이밍
 - `feature/기능이름` 형식으로 생성
@@ -39,6 +40,7 @@ git checkout -b feature/player-boost
 - `[refactor]`: 코드 리팩토링
 - `[ui]`: UI 변경
 - `[docs]`: 문서 수정
+- `[asset]`: 에셋 추가
 
 예시: 
 

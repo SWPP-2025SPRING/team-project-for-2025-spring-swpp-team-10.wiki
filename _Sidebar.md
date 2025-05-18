@@ -11,6 +11,7 @@
 * [0427 회의록](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/0427-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 * [0505 회의록](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/0505-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 * [0510 회의록](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/0510-%ED%9A%8C%EC%9D%98%EB%A1%9D)
+* [0517 회의록](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/0517-%ED%9A%8C%EC%9D%98%EB%A1%9D)
 
 ### 제출 문서
 * [1차 프로젝트 제안서](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/1%EC%B0%A8-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%A0%9C%EC%95%88%EC%84%9C)

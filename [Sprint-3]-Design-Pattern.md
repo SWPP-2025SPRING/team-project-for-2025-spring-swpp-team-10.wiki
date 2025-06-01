@@ -26,6 +26,10 @@ Observer pattern은 객체의 상태 변화를 주시하는 관찰자들에게 �
 ### **3.1 관련 Class 명
  - 'CheckpointManager.cs'와 'INextCheckpointObserver.cs' : checkpoint가 활성화되어 진행도가 업데이트되면 NotifyProgressUpdated()와 NotifyTargetChanged()를 호출하여 각각 INextCheckpointObserver에서 OnCheckpointProgressUpdated와 OnNextCheckpointChanged를 호출한다. 다른 스크립트에서 이 인터페이스를 사용하여 진행도 변화 시 이벤트에 대한 구체적인 내용을 구현할 수 있다.
 
+- 'OnTriggerEvent.cs' : 트리거 영역에 Enter/Exit할 때 호출할 유니티이벤트들을 등록할 수 있다.
+
+- 'SafeBoxWarning.cs' : 금고를 열었을 때 호출할 유니티이벤트들을 등록할 수 있다.
+
 ----------
 
 ### **4. Factory Method Pattern 

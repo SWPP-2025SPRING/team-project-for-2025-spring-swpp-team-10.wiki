@@ -18,6 +18,8 @@ Singleton 패턴은 특정 클래스의 인스턴스가 단 하나만 존재하�
 - TODO: 설명 및 적용 부분 
 - TODO: 간략한 코드 
 
+- 'LaserShootBluePool.cs', 'LaserShootYellowPool.cs' : 개별 레이저탄 오브젝트를 오브젝트풀링으로 관리하는 스크립트이다. 각 레이저 대포에서는 본 스크립트를 호출하여 해당하는 색깔의 레이저탄을 얻고 관리할 수 있다. 여러 레이저 대포에서 쉽게 접근하도록 하기 위해 싱글톤으로 구현했다.
+
 ----------
 ### **3. Observer pattern
 
@@ -28,7 +30,7 @@ Observer pattern은 객체의 상태 변화를 주시하는 관찰자들에게 �
 
 - 'OnTriggerEvent.cs' : 트리거 영역에 Enter/Exit할 때 호출할 유니티이벤트들을 등록할 수 있다.
 
-- 'SafeBoxWarning.cs' : 금고를 열었을 때 호출할 유니티이벤트들을 등록할 수 있다.
+- 'SafeBoxWarningController.cs' : 금고를 열었을 때 호출할 유니티이벤트들을 등록할 수 있다.
 
 ----------
 

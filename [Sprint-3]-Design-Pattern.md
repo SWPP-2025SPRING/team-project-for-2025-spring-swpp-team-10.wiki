@@ -21,7 +21,7 @@ Singleton 패턴은 특정 클래스의 인스턴스가 단 하나만 존재하�
 ----------
 ### **3. Observer pattern
 
-Observer pattern은 객체의 상태 변화를 주시하는 관찰자들에게 자동으로 알림을 보내는 디자인 패턴입니다. 특정 객체의 상태가 변경되면, 해당 객체를 관찰하고 있던 모든 관찰자들에게 변경 사항을 알려주는 방식입니다. 객체와 관찰자 모두 서로에게 직접적으로 의존하지 않으면서도 정보를 전달할 수 있다는 특징이 있습니다.
+Observer pattern은 객체의 상태 변화를 주시하는 관찰자들에게 자동으로 알림을 보내는 디자인 패턴이다. 특정 객체의 상태가 변경되면, 해당 객체를 관찰하고 있던 모든 관찰자들에게 변경 사항을 알려주는 방식이다. 객체와 관찰자 모두 서로에게 직접적으로 의존하지 않으면서도 정보를 전달할 수 있다는 특징이 있다.
 
 ### **3.1 관련 Class 명
  - 'CheckpointManager.cs'와 'INextCheckpointObserver.cs' : checkpoint가 활성화되어 진행도가 업데이트되면 NotifyProgressUpdated()와 NotifyTargetChanged()를 호출하여 각각 INextCheckpointObserver에서 OnCheckpointProgressUpdated와 OnNextCheckpointChanged를 호출한다. 다른 스크립트에서 이 인터페이스를 사용하여 진행도 변화 시 이벤트에 대한 구체적인 내용을 구현할 수 있다.

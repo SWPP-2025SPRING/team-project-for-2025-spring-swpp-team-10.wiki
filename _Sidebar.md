@@ -18,7 +18,12 @@
 * [1차 프로젝트 제안서](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/1%EC%B0%A8-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%A0%9C%EC%95%88%EC%84%9C)
 * [2차 프로젝트 제안서](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/2%EC%B0%A8-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%A0%9C%EC%95%88%EC%84%9C)
 
+### 디자인 패턴 
+* [설계 초안](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/Design-Pattern)
+* [Sprint 2](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/%5BSprint-2%5D-Design-Pattern)
+* [Sprint 3](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/%5BSprint-3%5D-Design-Pattern)
+
 ### 기타
 * [0330 세부 기획 아이디어](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/0330-%EC%84%B8%EB%B6%80-%EA%B8%B0%ED%9A%8D-%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4)
 * [오프닝/엔딩 영상 콘티](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/%EC%98%A4%ED%94%84%ED%8C%85---%EC%97%94%EB%94%A9-%EC%98%81%EC%83%81-%EC%BD%98%ED%8B%B0)
-* [디자인패턴](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/Design-Pattern)
+* 

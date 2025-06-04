@@ -87,11 +87,16 @@ Observer pattern은 객체의 상태 변화를 주시하는 관찰자들에게 �
 - 'SetResetPoint.cs' : 오브젝트의 위치를 ResetPoint로 조정하는 public 함수 제공
 ```
     // Transform resetPoint를 인스펙터에 위치시키고 함수 호출 
-    void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player"))
             return;
 
+        GoToResetPoint();
+    }
+
+    public void GoToResetPoint()
+    {
         PlayerManager.Instance.transform.position = resetPoint.position;
     }
 ```

@@ -112,19 +112,23 @@ Observer pattern은 객체의 상태 변화를 주시하는 관찰자들에게 �
 
 - 'FollowController.cs' : follow 트랜스폼을 등록하여 해당 오브젝트의 위치와 동기화하는 스크립트이다. 바로 동기화되거나, 자연스럽게 위치를 이동시키는 옵션이 있다. 
 ```
-void FixedUpdate()
+    void FixedUpdate()
     {
         if (_rigid != null)
         {
             if (isLerp)
-                _rigid.MovePosition(Vector3.Lerp(_rigid.transform.position, follow.position + offset, lerpSpeed * Time.deltaTime));
+                _rigid.MovePosition(Vector3.Lerp(_rigid.transform.position,
+                                                follow.position + offset,
+                                                lerpSpeed * Time.deltaTime));
             else
                 _rigid.MovePosition(follow.position + offset);
         }
         else
         {
             if (isLerp)
-                transform.position = Vector3.Lerp(transform.position, follow.position + offset, lerpSpeed * Time.deltaTime);
+                transform.position = Vector3.Lerp(transform.position,
+                                                  follow.position + offset,
+                                                  lerpSpeed * Time.deltaTime);
             else
                 transform.position = follow.position + offset;
         }

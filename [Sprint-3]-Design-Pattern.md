@@ -110,6 +110,27 @@ Observer pattern은 객체의 상태 변화를 주시하는 관찰자들에게 �
     }
 ```
 
+- 'FollowController.cs' : follow 트랜스폼을 등록하여 해당 오브젝트의 위치와 동기화하는 스크립트이다. 바로 동기화되거나, 자연스럽게 위치를 이동시키는 옵션이 있다. 
+```
+void FixedUpdate()
+    {
+        if (_rigid != null)
+        {
+            if (isLerp)
+                _rigid.MovePosition(Vector3.Lerp(_rigid.transform.position, follow.position + offset, lerpSpeed * Time.deltaTime));
+            else
+                _rigid.MovePosition(follow.position + offset);
+        }
+        else
+        {
+            if (isLerp)
+                transform.position = Vector3.Lerp(transform.position, follow.position + offset, lerpSpeed * Time.deltaTime);
+            else
+                transform.position = follow.position + offset;
+        }
+    }
+```
+
 SetTransformScale.cs, DestroyObject.cs, SetResetPoint.cs, SimpleRotate.cs 등은 각각 **명확한 하나의 책임(SRP)** 을 갖는 스크립트로 분리되어 있으며,
 이러한 구조는 SOLID 원칙 중 **단일 책임 원칙(SRP)** 을 잘 실현하고 있다.
 

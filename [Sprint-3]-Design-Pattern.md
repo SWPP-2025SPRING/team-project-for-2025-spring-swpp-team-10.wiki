@@ -51,15 +51,22 @@ Observer pattern은 객체의 상태 변화를 주시하는 관찰자들에게 �
 ### **7. SRP 및 모듈화**
 
 - 'SetTransformScale.cs' : 오브젝트의 스케일을 원하는 대로 조정하는 public 함수 제공
-- 'DestroyObject.cs' : 스크립트에 등록된 여러 오브젝트들을 Destroy하는 public 함수 제공
-- 'SetResetPoint.cs' : 오브젝트의 위치를 ResetPoint로 조정하는 public 함수 제공
-- 'SimpleRotate.cs' : 특정 축을 기준으로 회전하는 기능을 제공
+    - public void SetScaleZero(), void SetScaleZeroAndDelete(), void SetScaleFromZero(float scale)
 
-SetTransformScale.cs, DestroyObject.cs, SetResetPoint.cs, SimpleRotate.cs 등은 각각 **명확한 하나의 책임(SRP)**을 갖는 스크립트로 분리되어 있으며,
-이러한 구조는 SOLID 원칙 중 **단일 책임 원칙(SRP)**을 잘 실현하고 있다.
+- 'DestroyObject.cs' : 스크립트에 등록된 여러 오브젝트들을 Destroy하는 public 함수 제공
+    - GameObject[] destroyObjs; public void OnDestroy()
+
+- 'SetResetPoint.cs' : 오브젝트의 위치를 ResetPoint로 조정하는 public 함수 제공
+    - Transform resetPoint를 인스펙터에 위치시키고 함수 호출 
+
+- 'SimpleRotate.cs' : 특정 축을 기준으로 회전하는 기능을 제공
+    - rotationAxis, rotationSpeed 변수를 기준으로 Update함수에서 회전
+
+SetTransformScale.cs, DestroyObject.cs, SetResetPoint.cs, SimpleRotate.cs 등은 각각 **명확한 하나의 책임(SRP)** 을 갖는 스크립트로 분리되어 있으며,
+이러한 구조는 SOLID 원칙 중 **단일 책임 원칙(SRP)** 을 잘 실현하고 있다.
 
 또한, 유니티의 이벤트 기반 시스템(특히 OnTriggerEnter)과의 연계를 통해
-각 기능을 재사용성 높게 활용할 수 있어, SOLID 원칙 중 **개방-폐쇄 원칙(OCP)**도 자연스럽게 적용되고 있다.
+각 기능을 재사용성 높게 활용할 수 있어, SOLID 원칙 중 **개방-폐쇄 원칙(OCP)** 도 자연스럽게 적용되고 있다.
 
 ----------
 

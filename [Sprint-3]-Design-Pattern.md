@@ -31,6 +31,7 @@ Observer pattern은 객체의 상태 변화를 주시하는 관찰자들에게 �
  - 'CheckpointManager.cs'와 'INextCheckpointObserver.cs' : checkpoint가 활성화되어 진행도가 업데이트되면 NotifyProgressUpdated()와 NotifyTargetChanged()를 호출하여 각각 INextCheckpointObserver에서 OnCheckpointProgressUpdated와 OnNextCheckpointChanged를 호출한다. 다른 스크립트에서 이 인터페이스를 사용하여 진행도 변화 시 이벤트에 대한 구체적인 내용을 구현할 수 있다.
 
 - 'OnTriggerEvent.cs' : 트리거 영역에 Enter/Exit할 때 호출할 유니티이벤트들을 등록할 수 있다.
+```
     void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player"))
@@ -44,14 +45,17 @@ Observer pattern은 객체의 상태 변화를 주시하는 관찰자들에게 �
             foreach (Collider col in GetComponents<Collider>())
                 col.enabled = false;
     }
+```
 
 - 'SafeBoxWarningController.cs' : 금고를 열었을 때 호출할 유니티이벤트들을 등록할 수 있다.
+```
     public void StartWarning()
     {
         ~~~
         **warningEvent?.Invoke();**
         ~~~
     }
+```
 
 ----------
 
@@ -72,16 +76,34 @@ Observer pattern은 객체의 상태 변화를 주시하는 관찰자들에게 �
 ### **7. SRP 및 모듈화**
 
 - 'SetTransformScale.cs' : 오브젝트의 스케일을 원하는 대로 조정하는 public 함수 제공
-    - public void SetScaleZero(), void SetScaleZeroAndDelete(), void SetScaleFromZero(float scale)
+    - public void SetScaleZero() 
+    - public void SetScaleZeroAndDelete()
+    - public void SetScaleFromZero(float scale)
 
 - 'DestroyObject.cs' : 스크립트에 등록된 여러 오브젝트들을 Destroy하는 public 함수 제공
-    - GameObject[] destroyObjs; public void OnDestroy()
+    - GameObject[] destroyObjs
+    - public void OnDestroy()
 
 - 'SetResetPoint.cs' : 오브젝트의 위치를 ResetPoint로 조정하는 public 함수 제공
-    - Transform resetPoint를 인스펙터에 위치시키고 함수 호출 
+```
+    // Transform resetPoint를 인스펙터에 위치시키고 함수 호출 
+    void OnTriggerEnter(Collider other)
+    {
+        if (!other.CompareTag("Player"))
+            return;
+
+        PlayerManager.Instance.transform.position = resetPoint.position;
+    }
+```
 
 - 'SimpleRotate.cs' : 특정 축을 기준으로 회전하는 기능을 제공
-    - rotationAxis, rotationSpeed 변수를 기준으로 Update함수에서 회전
+```
+    // rotationAxis, rotationSpeed 변수를 기준으로 Update함수에서 회전
+    void Update()
+    {
+        transform.Rotate(rotationAxis.normalized, rotationSpeed * Time.deltaTime);
+    }
+```
 
 SetTransformScale.cs, DestroyObject.cs, SetResetPoint.cs, SimpleRotate.cs 등은 각각 **명확한 하나의 책임(SRP)** 을 갖는 스크립트로 분리되어 있으며,
 이러한 구조는 SOLID 원칙 중 **단일 책임 원칙(SRP)** 을 잘 실현하고 있다.

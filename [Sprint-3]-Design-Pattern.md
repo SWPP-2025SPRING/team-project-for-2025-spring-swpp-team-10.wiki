@@ -7,7 +7,7 @@
 ----------
 ### **2. Singleton Pattern**
 
-Singleton 패턴은 특정 클래스의 인스턴스가 단 하나만 존재하도록 보장하며, 전역적으로 접근할 수 있도록 하는 디자인 패턴이다. 프로젝트 전반에서 일관된 상태를 유지하고 데이터 관리의 효율성을 높이는 데 주로 사용됩니다. 공통 싱글톤 패턴 클래스를 만들어 각 매니저들이 이를 상속하도록 구현했습니다. 씬 전환 시 파괴 여부에 따라 두 가지 유형의 싱글톤을 사용한다.
+Singleton 패턴은 특정 클래스의 인스턴스가 단 하나만 존재하도록 보장하며, 전역적으로 접근할 수 있도록 하는 디자인 패턴이다. 프로젝트 전반에서 일관된 상태를 유지하고 데이터 관리의 효율성을 높이는 데 주로 사용된다. 공통 싱글톤 패턴 클래스를 만들어 각 매니저들이 이를 상속하도록 구현했다. 씬 전환 시 파괴 여부에 따라 두 가지 유형의 싱글톤을 사용한다.
 
 -   **Singleton 도입 목적**:
     -   상태의 일관성 보장
@@ -19,8 +19,8 @@ Singleton 패턴은 특정 클래스의 인스턴스가 단 하나만 존재하�
 - TODO: 간략한 코드 
 
 - 'LaserShootBluePool.cs', 'LaserShootYellowPool.cs' : 개별 레이저탄 오브젝트를 오브젝트풀링으로 관리하는 스크립트이다. 각 레이저 대포에서는 본 스크립트를 호출하여 해당하는 색깔의 레이저탄을 얻고 관리할 수 있다. 여러 레이저 대포에서 쉽게 접근하도록 하기 위해 싱글톤으로 구현했다.
-    - GameObject obj = LaserShootBluePool.Instance.GetObject();
-    - LaserShootBluePool.Instance.ReturnObject(gameObject);
+    - `GameObject obj = LaserShootBluePool.Instance.GetObject(); // 레이저탄 얻기`
+    - `LaserShootBluePool.Instance.ReturnObject(gameObject); // 레이저탄 반환`
 
 ----------
 ### **3. Observer pattern
@@ -34,16 +34,9 @@ Observer pattern은 객체의 상태 변화를 주시하는 관찰자들에게 �
 ```
     void OnTriggerEnter(Collider other)
     {
-        if (!other.CompareTag("Player"))
-            return;
-
-        **enterEvent?.Invoke();**
-
-        if (destroyAfterEvent)
-            Destroy(gameObject);
-        else if (disableOnlyColliderAfterEvent)
-            foreach (Collider col in GetComponents<Collider>())
-                col.enabled = false;
+        (생략)
+        enterEvent?.Invoke();
+        (생략)
     }
 ```
 
@@ -51,9 +44,9 @@ Observer pattern은 객체의 상태 변화를 주시하는 관찰자들에게 �
 ```
     public void StartWarning()
     {
-        ~~~
-        **warningEvent?.Invoke();**
-        ~~~
+        (생략)
+        warningEvent?.Invoke();
+        (생략)
     }
 ```
 
@@ -76,29 +69,22 @@ Observer pattern은 객체의 상태 변화를 주시하는 관찰자들에게 �
 ### **7. SRP 및 모듈화**
 
 - 'SetTransformScale.cs' : 오브젝트의 스케일을 원하는 대로 조정하는 public 함수 제공
-    - public void SetScaleZero() 
-    - public void SetScaleZeroAndDelete()
-    - public void SetScaleFromZero(float scale)
+    - `public void SetScaleZero()`
+    - `public void SetScaleZeroAndDelete()`
+    - `public void SetScaleFromZero(float scale)`
 
 - 'DestroyObject.cs' : 스크립트에 등록된 여러 오브젝트들을 Destroy하는 public 함수 제공
-    - GameObject[] destroyObjs
-    - public void OnDestroy()
+    - `GameObject[] destroyObjs`
+    - `public void OnDestroy()`
 
 - 'SetResetPoint.cs' : 오브젝트의 위치를 ResetPoint로 조정하는 public 함수 제공
 ```
     // Transform resetPoint를 인스펙터에 위치시키고 함수 호출 
     private void OnTriggerEnter(Collider other)
     {
-        if (!other.CompareTag("Player"))
-            return;
-
         GoToResetPoint();
     }
-
-    public void GoToResetPoint()
-    {
-        PlayerManager.Instance.transform.position = resetPoint.position;
-    }
+    public void GoToResetPoint() {}
 ```
 
 - 'SimpleRotate.cs' : 특정 축을 기준으로 회전하는 기능을 제공

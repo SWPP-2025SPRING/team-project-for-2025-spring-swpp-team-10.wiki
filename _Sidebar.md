@@ -23,6 +23,9 @@
 * [Sprint 2](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/%5BSprint-2%5D-Design-Pattern)
 * [Sprint 3](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/%5BSprint-3%5D-Design-Pattern)
 
+### 테스팅 
+* [Sprint 3](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/%5BSprint-3%5D-Testing)
+
 ### 기타
 * [0330 세부 기획 아이디어](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/0330-%EC%84%B8%EB%B6%80-%EA%B8%B0%ED%9A%8D-%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4)
 * [오프닝/엔딩 영상 콘티](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/%EC%98%A4%ED%94%84%ED%8C%85---%EC%97%94%EB%94%A9-%EC%98%81%EC%83%81-%EC%BD%98%ED%8B%B0)

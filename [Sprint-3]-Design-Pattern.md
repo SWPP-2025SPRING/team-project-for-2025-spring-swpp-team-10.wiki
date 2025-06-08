@@ -113,7 +113,7 @@ checkpoint가 활성화되어 진행도가 업데이트되면 NotifyProgressUpda
 SRP(단일 책임 원칙)는 하나의 클래스는 하나의 책임만 가져야 한다는 원칙이다. 즉, 클래스는 변경될 이유가 하나뿐이어야 하며, 특정 기능에만 집중해야 한다. 이 원칙을 지키면 각 클래스가 독립적이고 명확한 역할을 가지므로 유지보수성과 재사용성이 높아진다.
 
 
-#### 'SetTransformScale.cs'
+#### `SetTransformScale.cs`
 
 오브젝트의 스케일을 원하는 대로 조정하는 public 함수 제공
 
@@ -121,11 +121,11 @@ SRP(단일 책임 원칙)는 하나의 클래스는 하나의 책임만 가져�
     - `public void SetScaleZeroAndDelete()`
     - `public void SetScaleFromZero(float scale)`
 
-#### 'DestroyObject.cs' : 스크립트에 등록된 여러 오브젝트들을 Destroy하는 public 함수 제공
+#### `DestroyObject.cs` : 스크립트에 등록된 여러 오브젝트들을 Destroy하는 public 함수 제공
     - `GameObject[] destroyObjs`
     - `public void OnDestroy()`
 
-#### 'SetResetPoint.cs' : 오브젝트의 위치를 ResetPoint로 조정하는 public 함수 제공
+#### `SetResetPoint.cs` : 오브젝트의 위치를 ResetPoint로 조정하는 public 함수 제공
 ```csharp
     // Transform resetPoint를 인스펙터에 위치시키고 함수 호출 
     private void OnTriggerEnter(Collider other)
@@ -135,7 +135,7 @@ SRP(단일 책임 원칙)는 하나의 클래스는 하나의 책임만 가져�
     public void GoToResetPoint() {}
 ```
 
-#### 'SimpleRotate.cs' : 특정 축을 기준으로 회전하는 기능을 제공
+#### `SimpleRotate.cs` : 특정 축을 기준으로 회전하는 기능을 제공
 ```
     // rotationAxis, rotationSpeed 변수를 기준으로 Update함수에서 회전
     void Update()
@@ -144,7 +144,7 @@ SRP(단일 책임 원칙)는 하나의 클래스는 하나의 책임만 가져�
     }
 ```
 
-#### 'FollowController.cs' : follow 트랜스폼을 등록하여 해당 오브젝트의 위치와 동기화하는 스크립트이다. 바로 동기화되거나, 자연스럽게 위치를 이동시키는 옵션이 있다. 
+#### `FollowController.cs` : follow 트랜스폼을 등록하여 해당 오브젝트의 위치와 동기화하는 스크립트이다. 바로 동기화되거나, 자연스럽게 위치를 이동시키는 옵션이 있다. 
 ```csharp
     void FixedUpdate()
     {

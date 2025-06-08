@@ -95,7 +95,7 @@ checkpoint가 활성화되어 진행도가 업데이트되면 NotifyProgressUpda
     }
 ```
 
-##### 'SafeBoxWarningController.cs'
+##### `SafeBoxWarningController.cs`
 
 금고를 열었을 때 호출할 UnityEvent들을 등록할 수 있다.
 

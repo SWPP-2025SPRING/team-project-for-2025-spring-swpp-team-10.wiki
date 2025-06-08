@@ -56,8 +56,8 @@ public class ItemManager : PersistentSingleton<ItemManager>
 개별 레이저탄 오브젝트를 오브젝트풀링으로 관리하는 스크립트이다. 각 레이저 대포에서는 본 스크립트를 호출하여 해당하는 색깔의 레이저탄을 얻고 관리할 수 있다. 여러 레이저 대포에서 쉽게 접근하도록 하기 위해 싱글톤으로 구현했다.
 
 ```csharp
-`GameObject obj = LaserShootBluePool.Instance.GetObject(); // 레이저탄 얻기`
-`LaserShootBluePool.Instance.ReturnObject(gameObject); // 레이저탄 반환`
+GameObject obj = LaserShootBluePool.Instance.GetObject(); // 레이저탄 얻기
+LaserShootBluePool.Instance.ReturnObject(gameObject); // 레이저탄 반환
 ```
 
 ----------
@@ -84,7 +84,7 @@ private void InitializeCoins()
 
 checkpoint가 활성화되어 진행도가 업데이트되면 NotifyProgressUpdated()와 NotifyTargetChanged()를 호출하여 각각 INextCheckpointObserver에서 OnCheckpointProgressUpdated와 OnNextCheckpointChanged를 호출한다. 다른 스크립트에서 이 인터페이스를 사용하여 진행도 변화 시 이벤트에 대한 구체적인 내용을 구현할 수 있다.
 
-- 'OnTriggerEvent.cs' : 트리거 영역에 Enter/Exit할 때 호출할 유니티이벤트들을 등록할 수 있다.
+##### 'OnTriggerEvent.cs' : 트리거 영역에 Enter/Exit할 때 호출할 유니티이벤트들을 등록할 수 있다.
 
 ```csharp
     void OnTriggerEnter(Collider other)
@@ -95,7 +95,7 @@ checkpoint가 활성화되어 진행도가 업데이트되면 NotifyProgressUpda
     }
 ```
 
-#### 'SafeBoxWarningController.cs'
+##### 'SafeBoxWarningController.cs'
 
 금고를 열었을 때 호출할 UnityEvent들을 등록할 수 있다.
 

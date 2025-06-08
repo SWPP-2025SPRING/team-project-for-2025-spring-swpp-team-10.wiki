@@ -16,7 +16,7 @@ Singleton 패턴은 특정 클래스의 인스턴스가 단 하나만 존재하�
 
 ### 적용 클래스
 
-#### `ItemManager`
+#### `ItemManager.cs`
 
 게임 내 아이템, 코인, 인벤토리 상태를 통합 관리하는 매니저 클래스. PersistentSingleton<ItemManager>를 상속받아 싱글톤으로 구현되어 있으며, 게임 전체에서 유일하게 존재한다.
 
@@ -51,9 +51,9 @@ public class ItemManager : PersistentSingleton<ItemManager>
 
 ```
 
-#### LaserShootBluePool, LaserShootYellowPool
+#### `LaserShootBluePool.cs`, `LaserShootYellowPool.cs`
 
-개별 레이저탄 오브젝트를 오브젝트풀링으로 관리하는 스크립트이다. 각 레이저 대포에서는 본 스크립트를 호출하여 해당하는 색깔의 레이저탄을 얻고 관리할 수 있다. 여러 레이저 대포에서 쉽게 접근하도록 하기 위해 싱글톤으로 구현했다.
+개별 레이저탄 오브젝트를 오브젝트풀링으로 관리하는 스크립트이다. 각 레이저 대포에서는 본 스크립트를 호출하여 해당하는 색깔의 레이저탄을 얻고 관리할 수 있다. 여러 레이저 대포에서 쉽게 접근하도록 하기 위해 싱글톤으로 구현했다. `RuntimeSingleton<>`를 상속받아 싱글톤으로 구현하였다. `PersistentSingleton<>`과 `RuntimeSingleton<>`은 Sprint2에서 구현한 사항이다.
 
 ```csharp
 GameObject obj = LaserShootBluePool.Instance.GetObject(); // 레이저탄 얻기
@@ -84,7 +84,7 @@ private void InitializeCoins()
 
 checkpoint가 활성화되어 진행도가 업데이트되면 NotifyProgressUpdated()와 NotifyTargetChanged()를 호출하여 각각 INextCheckpointObserver에서 OnCheckpointProgressUpdated와 OnNextCheckpointChanged를 호출한다. 다른 스크립트에서 이 인터페이스를 사용하여 진행도 변화 시 이벤트에 대한 구체적인 내용을 구현할 수 있다.
 
-##### 'OnTriggerEvent.cs' : 트리거 영역에 Enter/Exit할 때 호출할 유니티이벤트들을 등록할 수 있다.
+##### `OnTriggerEvent.cs` : 트리거 영역에 Enter/Exit할 때 호출할 유니티이벤트들을 등록할 수 있다.
 
 ```csharp
     void OnTriggerEnter(Collider other)

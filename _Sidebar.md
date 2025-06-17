@@ -28,6 +28,10 @@
 
 ### 테스팅 
 * [Sprint 3](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/%5BSprint-3%5D-Testing)
+* [Sprint 4](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/%5BSprint-4%5D-Testing)
+
+### 리팩토링
+* [Sprint 4](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/%5BSprint-4%5D-Refactoring)
 
 ### 기타
 * [0330 세부 기획 아이디어](https://github.com/SWPP-2025SPRING/team-project-for-2025-spring-swpp-team-10/wiki/0330-%EC%84%B8%EB%B6%80-%EA%B8%B0%ED%9A%8D-%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4)

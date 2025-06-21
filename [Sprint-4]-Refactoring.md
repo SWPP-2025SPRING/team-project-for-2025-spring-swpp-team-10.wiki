@@ -124,7 +124,7 @@ PlayerWireController.cs.cs -> PlayerWireController.cs, BallWireController.cs, Ha
 ```
 
 
-## 참고: Refactoring Approches별 구분
+## [참고] Refactoring Approches별 구분
 
 ### Basic Methods
 Basic Methods는 더 명확하고 효율적인 코드를 위해 작고 점진적인 변화를 만드는 접근 방식이다. Basic Methods를 통해 리팩토링된 script는 다음과 같다.
@@ -162,11 +162,9 @@ Encapsulation은 class의 내부 상태를 숨기고 외부 접근으로부터 �
   * 적용 예시: 
 * Extract class
   * 하나의 class가 너무 많은 데이터 저장 혹은 기능을 수행하고 있다면 여러 class로 분리
-  * 적용 예시: 
-```csharp
-PlayerMovementController.cs -> PlayerMovementController.cs, BallMovementController.cs, HamsterMovementController.cs
-PlayerWireController.cs.cs -> PlayerWireController.cs, BallWireController.cs, HamsterWireController.cs
-```
+  * 적용 예시
+    * `PlayerMovementController.cs`를 `PlayerMovementController.cs`, `BallMovementController.cs`, `HamsterMovementController.cs`로 분리
+    * `PlayerWireController.cs`를 `PlayerWireController.cs`, `BallWireController.cs`, `HamsterWireController.cs`로 분리
 
 ### Moving Features
 Moving Features는 정렬되지 않은 기능을 이동시킴으로써 책임 분담을 명확하게 하는 접근 방식이다. Moving Features를 통해 리팩토링된 script는 다음과 같다.

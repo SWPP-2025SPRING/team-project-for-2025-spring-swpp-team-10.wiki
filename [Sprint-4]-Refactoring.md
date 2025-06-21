@@ -13,7 +13,7 @@
 ## 3. PlayerAction
 
 ### `PlayerMovementController.cs`
-* 하나의 상위 기능을 별도의 하위 기능들로 분리
+* 하나의 상위 기능을 별도의 하위 기능들로 분리 : Input 처리나 이동, 힘 처리 등을 여러 메소드로 분리 
 ```
 void Update()
 {
@@ -66,7 +66,7 @@ if (!PlayerManager.Instance.isGround)
 // 이동 힘 적용
 rb.AddForce(moveDir * accelSpeed * speedRate, ForceMode.Acceleration);
 ```
-* 하나의 method를 단계별로 분리하여 여러 method들로 분리
+* 하나의 method를 단계별로 분리하여 여러 method들로 분리: HandleSwingSound()의 세부 로직을 여러 method로 분리
 ```
 private void HandleSwingSound()
 {

@@ -66,6 +66,13 @@ private void HandleSwingSound()
     }
 }
 ```
+* 복잡한 조건문을 단순한 메서드로 나누기
+```
+if (!playerMgr.onWire || Input.GetKeyUp(KeyCode.LeftShift) || currentBoostEnergy <= 0
+    || !playerMgr.isBall || !playerMgr.skill.HasBoost())
+=>
+if (CanNotBoost())
+```
 
 ### `BallMovementController.cs`
 * 복잡한 연산 과정의 variable을 여러 단계로 분리하여 표현
@@ -175,8 +182,47 @@ if (Input.GetKeyDown(KeyCode.LeftShift) && currentBoostEnergy >= burstBoostEnerg
 ### Organizing Data
 Organizing Data는 데이터 더 일관성, 유지 및 관리 가능성을 향상하는 접근 방식이다. Organizing Data를 통해 리팩토링된 script는 다음과 같다.
 
+* Split Variable : 여러 용도로 쓰이던 변수를 목적별로 나눠 각각 하나의 용도만 가지도록 분리
+```
+PlayerWireController.cs
+
+float dist = (hitPoint.position - transform.position).magnitude;
+float distRate = Mathf.Min(1, dist / 50f); // 0 ~ 50 -> 0 ~ 1
+float waveHeight = 8f * distRate;
+grapplingWire.SetWaveHeight(waveHeight);
+```
+
+* Change Reference to Value : 변경 가능한 객체를 변경 불가능하게 바꿔 생성 후 수정되지 않도록 하기
+```
+DrawOutline.cs
+
+private static readonly Color BALL_COLOR = new Color(0.3981f, 0.7492f, 1f, 1f);
+private static readonly Color HAMSTER_COLOR = new Color(0.8902f, 0.6196f, 0.2745f, 1f);
+private static readonly Color NOTE_COLOR = new Color(0.2117f, 0.8566f, 0.1988f, 1f);
+private static readonly int k_OutlineColorID = Shader.PropertyToID("_OutlineColor");
+```
+
 ### Simplifying Conditional Logic
 Simplifying Conditional Logic은 여러 조건을 간단하고 명확하게 표현하는 접근 방식이다. Simplifying Conditional Logic을 통해 리팩토링된 script는 다음과 같다.
+
+* Decompose Conditional : 복잡한 조건문을 여러 단순한 메서드로 나누기
+```
+if (!playerMgr.onWire || Input.GetKeyUp(KeyCode.LeftShift) || currentBoostEnergy <= 0
+    || !playerMgr.isBall || !playerMgr.skill.HasBoost())
+=>
+if (CanNotBoost())
+```
+
+* Consolidate Conditional : 조건문의 여러 분기에서 같은 일을 한다면, 그것들을 하나로 합치기
+
+* Use Guard Clauses for Nested : 가드 절을 사용해, 주요 로직이 더 명확하게 드러나도록 하라.
+    * 특수한 조건이나 예외적인 상황을 먼저 검사해서 조기 반환(return)하는 방식을 통해 중첩된 if문을 줄이고, 주요 로직을 더 깔끔하고 읽기 쉽게 만들기
+```
+
+
+```
+
+* Replace with Polymorphism : 오버라이드된 함수를 동적으로 호출하기 위해 Polymorphism을 사용하기
 
 ### Dealing with Inheritances
 Dealing with Inheritances는 자칫 이해하기 어려운 계층 구조로 이어질 수 있는 상속(Inheritance)의 구조를 명확히 하는 접근 방식이다. Dealing with Inheritances를 통해 리팩토링된 script는 다음과 같다.

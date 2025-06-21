@@ -55,7 +55,30 @@ public class CinematicSceneManager : RuntimeSingleton<CinematicSceneManager>
 
 ### 적용 클래스
 
-### `EndingManager.cs`
+### `ICinematicSequence.cs`
+Strategy 패턴을 활용하여 시네마틱 신의 영상 시퀀스를 `ICinematicSequence.cs` 인터페이스를 통해 구형했다. 이를 통해 시네마틱 신에서 오프닝 영상, 굿 엔딩 영상, 배드 엔딩 영상을 재생해야 할 때 서로 독립적인 전략으로 정의하고, 필요에 따라 쉽게 전환할 수 있도록 설계했다.
+
+```csharp
+// ICinematicSequence.cs
+public interface ICinematicSequence
+{
+    public void Init(GameObject camPrefab);
+    public IEnumerator Run();
+    
+    public IEnumerator FadeIn();
+
+    public IEnumerator End();
+}
+
+// OpeningManager.cs
+public class OpeningManager : MonoBehaviour, ICinematicSequence
+
+// GoodEndingManager.cs
+public class GoodEndingManager : MonoBehaviour, ICinematicSequence
+
+// BadEndingManager.cs
+public class BadEndingManager : MonoBehaviour, ICinematicSequence
+```
 
 
 ----------

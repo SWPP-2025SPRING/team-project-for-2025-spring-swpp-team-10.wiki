@@ -75,7 +75,7 @@ if (CanNotBoost())
 ```
 
 ### `BallMovementController.cs`
-* 복잡한 연산 과정의 variable을 여러 단계로 분리하여 표현
+* Organizing Data / Decompose Conditional: 복잡한 연산 과정의 variable을 여러 단계로 분리하여 표현
 ```csharp
 float cos = Vector2.Dot(velocityXZ.normalized, moveDirXZ);
 currentSpeed = cos * velocityXZ.magnitude;
@@ -230,14 +230,7 @@ Simplifying Conditional Logic은 여러 조건을 간단하고 명확하게 표�
 * Decompose Conditional
   * 복잡한 조건문을 여러 단순한 메서드로 분리
   * 적용 script 목록
-```csharp
-PlayerMovementController.cs
-
-if (!playerMgr.onWire || Input.GetKeyUp(KeyCode.LeftShift) || currentBoostEnergy <= 0
-    || !playerMgr.isBall || !playerMgr.skill.HasBoost())
-=>
-if (CanNotBoost())
-```
+    * 3. PlayerAction의 `PlayerMovementController.cs`에 Boost 사용 가능 조건 확인을 위한 별도의 method `CanNotBoost()` 추가
 
 * Consolidate Conditional
   * 하나의 조건문에서 같은 일을 하고 있는 분기들을 하나로 병합
@@ -302,4 +295,4 @@ Dealing with Inheritances는 자칫 이해하기 어려운 계층 구조로 이�
 * Collapse hierarchy
   * 코드 전반에서 아무런 기능 혹은 값을 추가하지 않는 class 삭제
   * 적용 script 목록
-    * Cinematic Scene의 `CameraManager.cs` 삭제
+    * 1. Cinematic의 `CameraManager.cs` 삭제

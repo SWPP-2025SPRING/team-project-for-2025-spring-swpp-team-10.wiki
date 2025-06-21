@@ -17,7 +17,7 @@ Singleton 패턴은 특정 클래스의 인스턴스가 단 하나만 존재하�
 ### 적용 클래스
 
 
-#### `CinematicSceneManager.cs`
+### `CinematicSceneManager.cs`
 
 오프닝 및 엔딩 영상을 통합 관리하는 매니저 클래스. RuntimeSingleton을 상속받아 싱글톤으로 구현되어 있으며, 게임 전체에서 유일하게 존재한다.
 
@@ -50,6 +50,13 @@ public abstract class RuntimeSingleton<T> : MonoBehaviour where T : MonoBehaviou
 public class CinematicSceneManager : RuntimeSingleton<CinematicSceneManager>
 
 ```
+
+## 3. Strategy pattern
+
+### 적용 클래스
+
+### `EndingManager.cs`
+
 
 ----------
 

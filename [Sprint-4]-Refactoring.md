@@ -14,7 +14,7 @@
 
 ### `PlayerMovementController.cs`
 * 하나의 상위 기능을 별도의 하위 기능들로 분리 : Input 처리나 이동, 힘 처리 등을 여러 메소드로 분리 
-```
+```csharp
 void Update()
 {
     // 입력 처리
@@ -44,7 +44,7 @@ void FixedUpdate()
 }
 ```
 * 하나의 method를 단계별로 분리하여 여러 method들로 분리: HandleSwingSound()의 세부 로직을 여러 method로 분리
-```
+```csharp
 private void HandleSwingSound()
 {
     // 조건: 공중 상태 + 최소 속도 이상
@@ -67,7 +67,7 @@ private void HandleSwingSound()
 }
 ```
 * 복잡한 조건문을 단순한 메서드로 나누기
-```
+```csharp
 if (!playerMgr.onWire || Input.GetKeyUp(KeyCode.LeftShift) || currentBoostEnergy <= 0
     || !playerMgr.isBall || !playerMgr.skill.HasBoost())
 =>
@@ -76,7 +76,7 @@ if (CanNotBoost())
 
 ### `BallMovementController.cs`
 * 복잡한 연산 과정의 variable을 여러 단계로 분리하여 표현
-```
+```csharp
 float cos = Vector2.Dot(velocityXZ.normalized, moveDirXZ);
 currentSpeed = cos * velocityXZ.magnitude;
 
@@ -98,7 +98,7 @@ if (!PlayerManager.Instance.isGround)
 // 이동 힘 적용
 rb.AddForce(moveDir * accelSpeed * speedRate, ForceMode.Acceleration);
 ```
-```
+```csharp
 // 회전 축: 이동 방향 벡터와 Vector3.down의 외적
 Vector3 rotationAxis = Vector3.Cross(delta.normalized, Vector3.down);
 // 속도에 비례하는 회전량 계산
@@ -109,7 +109,7 @@ float rotateFactor = 0.1f;
 transform.Rotate(rotationAxis, rotationSpeed * rotateFactor, Space.World);
 ```
 * 여러 연산 과정을 통해 도출되는 variable을 하나의 단계로 병합하여 표현
-```
+```csharp
 float rotationSpeed = delta.magnitude * 360f;
 float rotateFactor = 0.1f;
 =>
@@ -118,7 +118,7 @@ float rotationSpeed = delta.magnitude * 36f;
 
 ### Extract Class
 하나의 class가 너무 많은 데이터 저장 혹은 기능을 수행하고 있다면 여러 class로 분리
-```
+```csharp
 PlayerMovementController.cs -> PlayerMovementController.cs, BallMovementController.cs, HamsterMovementController.cs
 PlayerWireController.cs.cs -> PlayerWireController.cs, BallWireController.cs, HamsterWireController.cs
 ```
@@ -163,7 +163,7 @@ Encapsulation은 class의 내부 상태를 숨기고 외부 접근으로부터 �
 * Extract class
   * 하나의 class가 너무 많은 데이터 저장 혹은 기능을 수행하고 있다면 여러 class로 분리
   * 적용 예시: 
-```
+```csharp
 PlayerMovementController.cs -> PlayerMovementController.cs, BallMovementController.cs, HamsterMovementController.cs
 PlayerWireController.cs.cs -> PlayerWireController.cs, BallWireController.cs, HamsterWireController.cs
 ```
@@ -174,7 +174,7 @@ Moving Features는 정렬되지 않은 기능을 이동시킴으로써 책임 �
 * Move Method, Move Field
     * 과거에는 모든 부스터 로직을 PlayerMovementController.cs에서 했으나, 부스터 세부 로직을 BallMovementController.cs로 옮겼다.
     그와 함께 `private float burstBoostPower, private float sustainedBoostPower` 변수도 해당 클래스로 옮겼다.
-```
+```csharp
 PlayerMovementController.cs
 // 즉발성 부스트 활성화
 if (Input.GetKeyDown(KeyCode.LeftShift) && currentBoostEnergy >= burstBoostEnergyUsage)
@@ -190,7 +190,7 @@ if (Input.GetKeyDown(KeyCode.LeftShift) && currentBoostEnergy >= burstBoostEnerg
 Organizing Data는 데이터 더 일관성, 유지 및 관리 가능성을 향상하는 접근 방식이다. Organizing Data를 통해 리팩토링된 script는 다음과 같다.
 
 * Split Variable : 여러 용도로 쓰이던 변수를 목적별로 나눠 각각 하나의 용도만 가지도록 분리
-```
+```csharp
 PlayerWireController.cs
 
 float dist = (hitPoint.position - transform.position).magnitude;
@@ -200,7 +200,7 @@ grapplingWire.SetWaveHeight(waveHeight);
 ```
 
 * Change Reference to Value : 변경 가능한 객체를 변경 불가능하게 바꿔 생성 후 수정되지 않도록 하기
-```
+```csharp
 DrawOutline.cs
 
 private static readonly Color BALL_COLOR = new Color(0.3981f, 0.7492f, 1f, 1f);
@@ -213,7 +213,7 @@ private static readonly int k_OutlineColorID = Shader.PropertyToID("_OutlineColo
 Simplifying Conditional Logic은 여러 조건을 간단하고 명확하게 표현하는 접근 방식이다. Simplifying Conditional Logic을 통해 리팩토링된 script는 다음과 같다.
 
 * Decompose Conditional : 복잡한 조건문을 여러 단순한 메서드로 나누기
-```
+```csharp
 PlayerMovementController.cs
 
 if (!playerMgr.onWire || Input.GetKeyUp(KeyCode.LeftShift) || currentBoostEnergy <= 0
@@ -223,7 +223,7 @@ if (CanNotBoost())
 ```
 
 * Consolidate Conditional : 조건문의 여러 분기에서 같은 일을 한다면, 그것들을 하나로 합치기
-```
+```csharp
 SafeBoxOpenTriggerDialogue.cs
 
 if (!MainSceneManager.Instance.isSafeBoxOpened)
@@ -240,7 +240,7 @@ if (!MainSceneManager.Instance.isSafeBoxOpened
 
 * Use Guard Clauses for Nested : 가드 절을 사용해, 주요 로직이 더 명확하게 드러나도록 하기
     * 특수한 조건이나 예외적인 상황을 먼저 검사해서 조기 반환(return)하는 방식을 통해 중첩된 if문을 줄이고, 주요 로직을 더 깔끔하고 읽기 쉽게 만들기
-```
+```csharp
 PlayerWireController.cs
 
 private void WireShoot()

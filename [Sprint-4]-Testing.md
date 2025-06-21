@@ -1,5 +1,5 @@
 ## 1. UnitTests
-SafeBoxWarningController 클래스는 게임 내 특정 안전 금고 구역의 경고 상태를 시각적, 물리적 요소를 통해 표현하고 경고 상태로 인해 여러 오브젝트의 상태가 바뀌거나 특정 메소드가 호출되는 컴포넌트이다. 본 클래스는 경고 신호 발생 시 벽과 관련 오브젝트들의 머티리얼 방출 색상(emission color)을 변경하고, 특정 오브젝트의 활성화 상태 및 콜라이더 활성화 상태를 동적으로 조절한다.
+SafeBoxWarningController 클래스는 게임 내 특정 안전 금고 구역의 경고 상태를 시각적, 물리적 요소를 통해 표현하고 경고 상태로 인해 여러 오브젝트의 상태가 바뀌거나 옵저버로 등록한 외부 메소드가 호출되는 컴포넌트이다. 본 클래스는 경고 신호 발생 시 벽과 관련 오브젝트들의 머티리얼 방출 색상(emission color)을 변경하고, 특정 오브젝트의 활성화 상태 및 콜라이더 활성화 상태를 동적으로 조절하며, 외부 옵저버에게 진행 상황을 통지한다.
 
 ### 1.1 SafeBoxWarningControllerTests
 
@@ -62,6 +62,24 @@ public void SetObjectActive_SetsStatesCorrectly()
 }
 ```
 활성화/비활성화 및 콜라이더 활성화 상태가 예상대로 변경되었는지 검증한다.
+
+##### 옵저버 통지 확인
+```
+[Test]
+public void WarningEvent_IsInvoked_WhenStartWarningCalled()
+{
+    // warningEvent에 리스너 등록
+    _controller.warningEvent = new UnityEvent();
+    _controller.warningEvent.AddListener(() => _eventCalled = true);
+        
+    var method = typeof(SafeBoxWarningController)
+        .GetMethod("InvokeEvents", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+    method.Invoke(_controller, null);
+
+    Assert.IsTrue(_eventCalled);
+}
+```
+옵저버 패턴이 제대로 호출되었는지를 확인하기 위해 _eventCalled bool값을 추적한다.
 
 #### 1.1.3 개선 및 보완 사항
 - 입력 배열에 다수의 객체를 넣어 복합 케이스 테스트 추가 가능

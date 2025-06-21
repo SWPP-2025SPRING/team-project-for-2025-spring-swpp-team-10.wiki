@@ -131,38 +131,46 @@ Basic Methods는 더 명확하고 효율적인 코드를 위해 작고 점진적
 
 * Extract method
   * 하나의 상위 기능을 별도의 하위 기능들로 분리
-  * 적용 예시: 
+  * 적용 script 목록
+
 * Inline method
   * 별도의 하위 기능들을 하나의 상위 기능으로 병합
-  * 적용 예시:
+  * 적용 script 목록
+
 * Extract variable
   * 복잡한 연산 과정의 variable을 여러 단계로 분리하여 표현
-  * 적용 예시: 
+  * 적용 script 목록
+
 * Inline variable
   * 여러 연산 과정을 통해 도출되는 variable을 하나의 단계로 병합하여 표현
-  * 적용 예시: 
+  * 적용 script 목록
+
 * Split phase
   * 하나의 method를 단계별로 분리하여 여러 method들로 분리
-  * 적용 예시: 
+  * 적용 script 목록
 
 ### Encapsulation
 Encapsulation은 class의 내부 상태를 숨기고 외부 접근으로부터 직접 액세스를 차단하여 추상화를 강화하는 접근 방식이다. Encapsulation을 통해 리팩토링된 script는 다음과 같다.
 
 * Encapsulate variable
   * public으로 선언된 variable을 private으로 변경하고 getter, setter를 통해 접근하도록 변경
-  * 적용 예시: 
+  * 적용 script 목록
+
 * Encapsulate collection
   * public으로 선언된 collection을 private으로 변경하고 method를 통해 간접적으로 수정하도록 변경
-  * 적용 예시: 
+  * 적용 script 목록
+
 * Replace primitive with object
   * primitive 자료형의 variable을 하나의 객체로 변경하면서 관련 데이터 혹은 method를 함께 묶어냄
-  * 적용 예시:
+  * 적용 script 목록
+
 * Replace parameter with query
   * method를 호출할 때 객체 내부적으로 참조할 수 있는 값을 매개변수로 넘겨주지 않도록 수정
-  * 적용 예시: 
+  * 적용 script 목록
+
 * Extract class
   * 하나의 class가 너무 많은 데이터 저장 혹은 기능을 수행하고 있다면 여러 class로 분리
-  * 적용 예시
+  * 적용 script 목록
     * `PlayerMovementController.cs`를 `PlayerMovementController.cs`, `BallMovementController.cs`, `HamsterMovementController.cs`로 분리
     * `PlayerWireController.cs`를 `PlayerWireController.cs`, `BallWireController.cs`, `HamsterWireController.cs`로 분리
 
@@ -171,7 +179,7 @@ Moving Features는 정렬되지 않은 기능을 이동시킴으로써 책임 �
 
 * Move Method, Move Field
   * method 혹은 field를 더 적절한 class로 이동
-  * 적용 예시
+  * 적용 script 목록
     * 과거에는 모든 부스터 로직을 PlayerMovementController.cs에서 했으나, 부스터 세부 로직을 BallMovementController.cs로 옮겼다.
     그와 함께 `private float burstBoostPower, private float sustainedBoostPower` 변수도 해당 클래스로 옮겼다.
 ```csharp
@@ -187,22 +195,22 @@ if (Input.GetKeyDown(KeyCode.LeftShift) && currentBoostEnergy >= burstBoostEnerg
 ```
 * Split loop
   * 여러 기능을 수행하는 하나의 loop를 여러 loop로 분리
-  * 적용 예시
+  * 적용 script 목록
 
 * Replace loop with pipeline
   * loop를 stream operation 형태로 변환
-  * 적용 예시
+  * 적용 script 목록
 
 ### Organizing Data
 Organizing Data는 데이터 더 일관성, 유지 및 관리 가능성을 향상하는 접근 방식이다. Organizing Data를 통해 리팩토링된 script는 다음과 같다.
 
 * Introduce parameter object
   * 여러 매개변수를 하나의 객체 형태로 넘김
-  * 적용 예시
+  * 적용 script 목록
 
 * Split Variable
   * 여러 용도로 쓰이던 변수를 목적별로 나눠 각각 하나의 용도만 가지도록 분리
-  * 적용 예시
+  * 적용 script 목록
 ```csharp
 PlayerWireController.cs
 
@@ -214,7 +222,7 @@ grapplingWire.SetWaveHeight(waveHeight);
 
 * Change Reference to Value
   * 변경 가능한 객체를 변경 불가능하게 바꿔 생성 후 수정되지 않도록 하기
-  * 적용 예시
+  * 적용 script 목록
 ```csharp
 DrawOutline.cs
 

@@ -157,7 +157,20 @@ PlayerWireController.cs.cs -> PlayerWireController.cs, BallWireController.cs, Ha
 ### Moving Features
 Moving Features는 정렬되지 않은 기능을 이동시킴으로써 책임 분담을 명확하게 하는 접근 방식이다. Moving Features를 통해 리팩토링된 script는 다음과 같다.
 
-* 
+* Move Method, Move Field
+    * 과거에는 모든 부스터 로직을 PlayerMovementController.cs에서 했으나, 부스터 세부 로직을 BallMovementController.cs로 옮겼다.
+    그와 함께 `private float burstBoostPower, private float sustainedBoostPower` 변수도 해당 클래스로 옮겼다.
+```
+PlayerMovementController.cs
+// 즉발성 부스트 활성화
+if (Input.GetKeyDown(KeyCode.LeftShift) && currentBoostEnergy >= burstBoostEnergyUsage)
+{
+    ~~
+    ball.BurstBoost();
+    ~~
+}
+// 지속성 부스트는 BallMovementController에서 처리
+```
 
 ### Organizing Data
 Organizing Data는 데이터 더 일관성, 유지 및 관리 가능성을 향상하는 접근 방식이다. Organizing Data를 통해 리팩토링된 script는 다음과 같다.

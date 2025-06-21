@@ -1,1 +1,69 @@
-.
+## 1. UnitTests
+SafeBoxWarningController 클래스는 게임 내 특정 안전 금고 구역의 경고 상태를 시각적, 물리적 요소를 통해 표현하고 경고 상태로 인해 여러 오브젝트의 상태가 바뀌거나 특정 메소드가 호출되는 컴포넌트이다. 본 클래스는 경고 신호 발생 시 벽과 관련 오브젝트들의 머티리얼 방출 색상(emission color)을 변경하고, 특정 오브젝트의 활성화 상태 및 콜라이더 활성화 상태를 동적으로 조절한다.
+
+### 1.1 SafeBoxWarningControllerTests
+
+#### 1.1.1 테스트 목적 및 시나리오
+
+SafeBoxWarningController 컴포넌트의 비공개 메서드 SetObjectActive()가
+- 지정된 GameObject 배열에 대해 활성화/비활성화 상태를 정확히 변경하는지
+- 지정된 Collider 배열에 대해 활성화 상태를 올바르게 조작하는지를 검증한다.
+이 테스트는 내부 상태 변경 로직이 의도대로 동작하는지 검증해 컴포넌트의 안정성과 신뢰성을 확보하는 데 목적이 있다.
+이러한 시나리오들은 SRP, 캡슐화, 메서드 책임 분리 원칙에 기반하여 클래스의 내구성과 확장 가능성을 점검하는 데 기여한다.
+
+#### 1.1.2 테스트 구조 및 코드 설명
+
+SetUp과 TearDown 메서드를 통해 테스트에 필요한 GameObject와 컴포넌트를 생성 및 초기화/파괴하며, 리플렉션을 활용해 비공개 필드에 테스트용 배열을 주입한다.
+
+##### 초기화 및 리플렉션 활용
+```
+[SetUp]
+public void SetUp()
+{
+    _obj = new GameObject("SafeBox");
+    _controller = _obj.AddComponent<SafeBoxWarningController>();
+
+    // GameObject 배열 준비
+    _activeObj1 = new GameObject("active1");
+    _activeObj1.SetActive(false);
+
+    _inactiveObj1 = new GameObject("inactive1");
+    _inactiveObj1.SetActive(true);
+
+    // Collider 배열 준비
+    _activeCol1 = new GameObject("activeCol1").AddComponent<BoxCollider>();
+    _activeCol1.enabled = false;
+
+    _inactiveCol1 = new GameObject("inactiveCol1").AddComponent<BoxCollider>();
+    _inactiveCol1.enabled = true;
+
+    SetPrivateArray("activeObjs", new[] { _activeObj1 });
+    SetPrivateArray("inactiveObjs", new[] { _inactiveObj1 });
+    SetPrivateArray("activeCols", new[] { _activeCol1 });
+    SetPrivateArray("inactiveCols", new[] { _inactiveCol1 });
+}
+```
+테스트 대상이 되는 오브젝트와 콜라이더를 생성하고, 활성화 상태가 서로 다른 GameObject, Collider를 생성한다. 리플렉션으로 비공개 배열 필드에 각각 할당해 내부 상태를 준비한다.
+
+##### GameObject, Collider 활성화/비활성화 테스트
+```
+[Test]
+public void SetObjectActive_SetsStatesCorrectly()
+{
+    var method = typeof(SafeBoxWarningController)
+        .GetMethod("SetObjectActive", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+    method.Invoke(_controller, null);
+
+    Assert.IsTrue(_activeObj1.activeSelf);
+    Assert.IsFalse(_inactiveObj1.activeSelf);
+
+    Assert.IsTrue(_activeCol1.enabled);
+    Assert.IsFalse(_inactiveCol1.enabled);
+}
+```
+활성화/비활성화 및 콜라이더 활성화 상태가 예상대로 변경되었는지 검증한다.
+
+#### 1.1.3 개선 및 보완 사항
+- 입력 배열에 다수의 객체를 넣어 복합 케이스 테스트 추가 가능
+- 예외 처리 케이스(예: null 배열, 비어있는 배열) 테스트 보완
+- UI나 다른 컴포넌트와의 상호작용 검증을 위한 통합 테스트로 확장 가능

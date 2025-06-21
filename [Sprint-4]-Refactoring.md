@@ -27,6 +27,9 @@ Dealing with Inheritances는 자칫 이해하기 어려운 계층 구조로 이�
 ## 2. Cinematic
 
 ### `CameraManager.cs`
-Debugging을 위해 제작된 script로, 더 이상 사용되지 않으므로 삭제
+* Dealing with Inheritances (Collapse hierarchy)
+  * 해당 script는 Cinematic Scene 작업 중 카메라 위치 Debugging 과정만을 위해 제작되었으므로 더 이상 아무런 기능도 사용되지 않기 때문에 삭제한다.
+
+* 
 
 ## 3.

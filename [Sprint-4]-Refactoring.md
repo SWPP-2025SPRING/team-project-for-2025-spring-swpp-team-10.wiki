@@ -116,7 +116,8 @@ float rotateFactor = 0.1f;
 float rotationSpeed = delta.magnitude * 36f;
 ```
 
-### Extract class
+### Extract Class
+하나의 class가 너무 많은 데이터 저장 혹은 기능을 수행하고 있다면 여러 class로 분리
 ```
 PlayerMovementController.cs -> PlayerMovementController.cs, BallMovementController.cs, HamsterMovementController.cs
 PlayerWireController.cs.cs -> PlayerWireController.cs, BallWireController.cs, HamsterWireController.cs

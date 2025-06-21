@@ -224,6 +224,8 @@ if (CanNotBoost())
 
 * Consolidate Conditional : 조건문의 여러 분기에서 같은 일을 한다면, 그것들을 하나로 합치기
 ```
+SafeBoxOpenTriggerDialogue.cs
+
 if (!MainSceneManager.Instance.isSafeBoxOpened)
     return;
 if (!other.CompareTag("Player"))

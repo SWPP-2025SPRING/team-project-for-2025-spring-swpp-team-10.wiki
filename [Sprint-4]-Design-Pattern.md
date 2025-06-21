@@ -16,7 +16,40 @@ Singleton 패턴은 특정 클래스의 인스턴스가 단 하나만 존재하�
 
 ### 적용 클래스
 
-#### `example.cs`
+
+#### `CinematicSceneManager.cs`
+
+오프닝 및 엔딩 영상을 통합 관리하는 매니저 클래스. RuntimeSingleton을 상속받아 싱글톤으로 구현되어 있으며, 게임 전체에서 유일하게 존재한다.
+
+```csharp
+// RuntimeSingleton.cs
+public abstract class RuntimeSingleton<T> : MonoBehaviour where T : MonoBehaviour
+{
+    private static T _instance;
+
+    public static T Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                // 현재 씬에 존재하는 T 타입의 오브젝트(컴포넌트)를 찾아 반환
+                _instance = FindObjectOfType<T>();
+
+                if (_instance == null)
+                {
+                    var obj = new GameObject(typeof(T).Name);
+                    _instance = obj.AddComponent<T>();
+                }
+            }
+            return _instance;
+        }
+    }
+
+// CinematicSceneManager.cs
+public class CinematicSceneManager : RuntimeSingleton<CinematicSceneManager>
+
+```
 
 ----------
 

@@ -10,7 +10,85 @@
 * Dealing with Inheritances (Collapse hierarchy)
   * `CameraManager.cs`는 Cinematic Scene 작업 중 카메라 위치 Debugging 과정만을 위해 제작되었으므로 더 이상 아무런 기능도 사용되지 않기 때문에 삭제한다.
 
-## 3.
+## 3. PlayerAction
+
+### `PlayerMovementController.cs`
+* 하나의 상위 기능을 별도의 하위 기능들로 분리
+```
+void Update()
+{
+    // 입력 처리
+    HandleJumpInput();
+    HandleGlidingInput();
+    HandleBoostInput();
+    HandleResetPositionInput();
+    HandleCheckpointInput();
+
+    // 부스터 에너지 관리
+    UpdateBoostEnergy();
+}
+
+void FixedUpdate()
+{
+    curMovement.OnUpdate();
+
+    UpdateMovement();
+        
+    SynchronizePlatform();
+
+    AddExtraForce();
+
+    HandleSwingSound();
+
+    lastVelocity = rb.velocity;
+}
+```
+* 복잡한 연산 과정의 variable을 여러 단계로 분리하여 표현
+```
+float cos = Vector2.Dot(velocityXZ.normalized, moveDirXZ);
+currentSpeed = cos * velocityXZ.magnitude;
+
+// 추가해야 할 속도 계산 (최대 속도 기준)
+addSpeed = maxMoveVelocity * 2f * speedRate - currentSpeed;
+if (addSpeed <= 0)
+    return moveDir != Vector3.zero;
+
+// 현재 방향과 목표 방향의 차이에 따른 가속 계수
+float magnitude = 2 - cos; // 각도 차이가 클수록 더 많은 힘 적용
+
+// 최종 가속력 계산 (물리 프레임 간격 고려)
+accelSpeed = magnitude * Mathf.Min(addSpeed, movePower * Time.fixedDeltaTime);
+
+// 공중에서는 이동력 감소 (마찰력 차이)
+if (!PlayerManager.Instance.isGround)
+    accelSpeed *= 0.4f;
+
+// 이동 힘 적용
+rb.AddForce(moveDir * accelSpeed * speedRate, ForceMode.Acceleration);
+```
+* 하나의 method를 단계별로 분리하여 여러 method들로 분리
+```
+private void HandleSwingSound()
+{
+    // 조건: 공중 상태 + 최소 속도 이상
+    float minSwingSpeedWithSkill = minSwingSpeed * playerMgr.skill.GetSpeedRate();
+    bool isSwinging = !playerMgr.isGround && rb.velocity.magnitude > minSwingSpeedWithSkill;
+    if (isSwinging)
+    {
+        // 스윙 소리가 재생 중이 아닐 때, 재생 시작
+        if (!isSwingSoundPlaying)
+        {
+            StartSwingSound();
+        }
+        UpdateSwingSoundParameters(minSwingSpeedWithSkill);
+    }
+    // 스윙 조건이 충족되지 않을 때, 소리가 재생 중이었다면 정지
+    else if (isSwingSoundPlaying)
+    {
+        StopSwingSound();
+    }
+}
+```
 
 ## 참고: Refactoring Approches별 구분
 

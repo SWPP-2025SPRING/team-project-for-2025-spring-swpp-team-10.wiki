@@ -101,6 +101,13 @@ float rotateFactor = 0.1f;
 // 실제 회전 적용
 transform.Rotate(rotationAxis, rotationSpeed * rotateFactor, Space.World);
 ```
+* 여러 연산 과정을 통해 도출되는 variable을 하나의 단계로 병합하여 표현
+```
+float rotationSpeed = delta.magnitude * 360f;
+float rotateFactor = 0.1f;
+=>
+float rotationSpeed = delta.magnitude * 36f;
+```
 
 
 ## 참고: Refactoring Approches별 구분

@@ -91,6 +91,16 @@ if (!PlayerManager.Instance.isGround)
 // 이동 힘 적용
 rb.AddForce(moveDir * accelSpeed * speedRate, ForceMode.Acceleration);
 ```
+```
+// 회전 축: 이동 방향 벡터와 Vector3.down의 외적
+Vector3 rotationAxis = Vector3.Cross(delta.normalized, Vector3.down);
+// 속도에 비례하는 회전량 계산
+float rotationSpeed = delta.magnitude * 360f;
+float rotateFactor = 0.1f;
+
+// 실제 회전 적용
+transform.Rotate(rotationAxis, rotationSpeed * rotateFactor, Space.World);
+```
 
 
 ## 참고: Refactoring Approches별 구분
@@ -132,6 +142,10 @@ Encapsulation은 class의 내부 상태를 숨기고 외부 접근으로부터 �
 * Extract class
   * 하나의 class가 너무 많은 데이터 저장 혹은 기능을 수행하고 있다면 여러 class로 분리
   * 적용 예시: 
+```
+PlayerMovementController.cs -> PlayerMovementController.cs, BallMovementController.cs, HamsterMovementController.cs
+PlayerWireController.cs.cs -> PlayerWireController.cs, BallWireController.cs, HamsterWireController.cs
+```
 
 ### Moving Features
 Moving Features는 정렬되지 않은 기능을 이동시킴으로써 책임 분담을 명확하게 하는 접근 방식이다. Moving Features를 통해 리팩토링된 script는 다음과 같다.

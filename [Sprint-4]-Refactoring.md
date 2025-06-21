@@ -116,6 +116,12 @@ float rotateFactor = 0.1f;
 float rotationSpeed = delta.magnitude * 36f;
 ```
 
+### Extract class
+```
+PlayerMovementController.cs -> PlayerMovementController.cs, BallMovementController.cs, HamsterMovementController.cs
+PlayerWireController.cs.cs -> PlayerWireController.cs, BallWireController.cs, HamsterWireController.cs
+```
+
 
 ## 참고: Refactoring Approches별 구분
 
@@ -207,6 +213,8 @@ Simplifying Conditional Logic은 여러 조건을 간단하고 명확하게 표�
 
 * Decompose Conditional : 복잡한 조건문을 여러 단순한 메서드로 나누기
 ```
+PlayerMovementController.cs
+
 if (!playerMgr.onWire || Input.GetKeyUp(KeyCode.LeftShift) || currentBoostEnergy <= 0
     || !playerMgr.isBall || !playerMgr.skill.HasBoost())
 =>
@@ -218,6 +226,8 @@ if (CanNotBoost())
 * Use Guard Clauses for Nested : 가드 절을 사용해, 주요 로직이 더 명확하게 드러나도록 하기
     * 특수한 조건이나 예외적인 상황을 먼저 검사해서 조기 반환(return)하는 방식을 통해 중첩된 if문을 줄이고, 주요 로직을 더 깔끔하고 읽기 쉽게 만들기
 ```
+PlayerWireController.cs
+
 private void WireShoot()
 {
     if (predictionHit.point == Vector3.zero || predictionHit.collider.gameObject == gameObject) 

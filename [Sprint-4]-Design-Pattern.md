@@ -53,7 +53,7 @@ public class CinematicSceneManager : RuntimeSingleton<CinematicSceneManager>
 
 ----------
 
-### 2. Observer pattern
+### 3. Observer pattern
 
 Observer 패턴은 특정 객체의 상태가 변경될 때 관련된 모든 관찰자들에게 자동으로 알림을 보내는 디자인 패턴이다. 이 패턴을 통해 객체 간의 느슨한 결합이 가능해지고, 유연한 이벤트 기반 구
 조를 구현할 수 있다.
@@ -62,12 +62,12 @@ Observer 패턴은 특정 객체의 상태가 변경될 때 관련된 모든 관
 
 ##### `example`
 
-### **3. SRP 및 모듈화**
+### **4. SRP 및 모듈화**
 
 SRP(단일 책임 원칙)는 하나의 클래스는 하나의 책임만 가져야 한다는 원칙이다. 즉, 클래스는 변경될 이유가 하나뿐이어야 하며, 특정 기능에만 집중해야 한다. 이 원칙을 지키면 각 클래스가 독립적이고 명확한 역할을 가지므로 유지보수성과 재사용성이 높아진다.
 
 
-## 4. DIP (Dependency Inversion Principle)
+## 5. DIP (Dependency Inversion Principle)
 
 DIP(의존 역전 원칙)은 고수준 모듈이 저수준 모듈에 의존하지 않고, 추상화(인터페이스)에 의존해야 한다는 원칙이다. 이를 통해 구현의 변경이 상위 모듈에 영향을 미치지 않도록 하며, 시스템의 유연성과 테스트 용이성을 극대화한다. ItemManager는 내부적으로 직접 DefaultCoinWallet이나 StubInventoryStorage와 같은 구현체에 의존하지 않고, 이들을 ICoinWallet, IInventoryStorage 라는 추상화된 인터페이스를 통해 접근함으로써 DIP를 실현하고 있다.
 

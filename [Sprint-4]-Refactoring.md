@@ -2,7 +2,7 @@
 
 ## 개요
 
-## 1. Cinematic Scene
+## 1. Cinematic
 
 ### CameraManager.cs
 Debugging을 위해 제작된 script로, 더 이상 사용되지 않으므로 삭제

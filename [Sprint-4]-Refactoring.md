@@ -215,11 +215,23 @@ if (CanNotBoost())
 
 * Consolidate Conditional : 조건문의 여러 분기에서 같은 일을 한다면, 그것들을 하나로 합치기
 
-* Use Guard Clauses for Nested : 가드 절을 사용해, 주요 로직이 더 명확하게 드러나도록 하라.
+* Use Guard Clauses for Nested : 가드 절을 사용해, 주요 로직이 더 명확하게 드러나도록 하기
     * 특수한 조건이나 예외적인 상황을 먼저 검사해서 조기 반환(return)하는 방식을 통해 중첩된 if문을 줄이고, 주요 로직을 더 깔끔하고 읽기 쉽게 만들기
 ```
+private void WireShoot()
+{
+    if (predictionHit.point == Vector3.zero || predictionHit.collider.gameObject == gameObject) 
+        return;
 
+    grabObject = predictionHit.collider.gameObject;
+    ObjectProperties objProperty = grabObject.GetComponent<ObjectProperties>();
 
+    if (!SelectAppropriateWireController(objProperty))
+        return;
+
+    ConfigureWireShot();
+    GrabbedObjectEnter();
+}
 ```
 
 * Replace with Polymorphism : 오버라이드된 함수를 동적으로 호출하기 위해 Polymorphism을 사용하기

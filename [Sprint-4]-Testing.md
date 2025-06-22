@@ -85,3 +85,38 @@ public void WarningEvent_IsInvoked_WhenStartWarningCalled()
 - 입력 배열에 다수의 객체를 넣어 복합 케이스 테스트 추가 가능
 - 예외 처리 케이스(예: null 배열, 비어있는 배열) 테스트 보완
 - UI나 다른 컴포넌트와의 상호작용 검증을 위한 통합 테스트로 확장 가능
+
+## 2. IntegrationTests
+
+### 2.1 SkinUIControllerIntegrationTests
+
+#### 2.1.1 테스트 목적 및 시나리오
+
+SkinUIControllerIntegrationTests는 SkinUIController와 GameManager간의 원활한 상호작용을 테스트하는 통합 테스트이다. 해당 테스트는 TitleScene에서 플레이어가 변경한 사항이 Scene간의 이동 시 정상적으로 전달되는지 검증하는 데 목적이 있다.
+
+주요 시나리오는 다음과 같다:
+
+- 스킨을 직접 변경시 GameManager에 등록된 햄스터의 HamsterSkinType이 올바르게 변경되는지 확인
+- 스킨 값을 전달할 시 GameManager에 동등하게 갱신이 이루어지는지 확인
+
+이를 통해 DIP(Dependency Inversion Principle), 의존성 주입(DI) 원칙이 잘 적용되었는지 테스트를 통해 검증할 수 있어, 시스템의 안정성과 일관성을 확인할 수 있다.
+
+#### 2.1.2 테스트 구조 및 코드 설명
+
+통합 테스트는 다음 두 가지 주요 컴포넌트로 구성되어 있다:
+
+- ItemManager: 최종적으로 선택된 스킨 값을 실제 게임 데이터에 반영하는 클래스. 모의화를 통해 테스트가 일관되게 수행할 수 있도록 함
+- SkinUIController: 스킨 정보를 표시하고 선택을 반영하는 핵심 클래스. GameManager와의 연결을 통해 사용자 입력에 따라 선택 결과를 반영
+
+Setup과 TearDown에서 테스트용 GameObject와 인스턴스를 바인딩한 후, 제거 및 해제하는 과정을 거쳤다.
+
+```csharp
+[Test]
+public void ApplyGoldenSkin_ShouldChangeSkinByENum()
+{
+    _controller.ApplySkin((int)HamsterSkinType.Golden);
+    Assert.AreEqual(HamsterSkinType.Golden, GameManager.Instance.selectedHamsterSkin, "햄스터의 스킨값이 Golden으로 바뀌지 않았습니다.");
+}
+```
+
+- ApplySkin() 메서드를 통해 HamsterSkinType이 정상적으로 갱신되었는지 확인

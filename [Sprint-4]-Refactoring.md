@@ -6,9 +6,53 @@
 
 ## 2. Cinematic
 
+### `CinematicSceneManger.cs`
+* Organizing Data
+  * Introduce parameter object: 기존에는 `OpeningManager.cs`, `BadEndingManager.cs`, `GoodEndingManager.cs` 초기화 시 요구되는 값들을 개별적인 parameter로 넘겨주었다. 이 parameter들을 `CinematicTownObject.cs`, `CinematicTrackObject.cs`, `CinematicCageObject.cs`, `CinematicCommonObject.cs`로 통합하여 parameter로 넘겨주는 방식으로 수정함으로써 코드 가독성 및 유지보수성을 향상시켰다.
+* Simplifyig Conditional Logic
+  * Consolidate conditional expression: 기존의 오프닝, 굿엔딩, 배드엔딩 각각에 대한 영상 스킵 로직에서 동일한 작업을 진행하지만 따로 분리되어 있던 분기들을 하나로 통합함으로써 코드 가독성 및 유지보수성을 향상시켰다.
+```csharp
+// CinematicSceneManager.cs
+public class CinematicSceneManager : RuntimeSingleton<CinematicSceneManager>
+{
+    private void Init()
+    {
+        ...
+        // OrganizingData > Introduce parameter object
+        _cinematicSequence.Init(commonObject, trackObject, townObject, cageObject);
+        ...
+    }
+
+    private void SkipCinematicScene()
+    {
+        if (_skip) return;
+
+        // Simplifyig Conditional Logic > Consolidate conditional expression
+        _skip = true;
+        _cinematicSequence.Skip();
+    }
+}
+```
+
+### `OpeningManager.cs`
+* Basic Methods
+  * Split phase: 기존에는 OpeningCoroutine() 하나로 모든 오프닝 영상의 단계를 진행했다. 이 부분을 각각 House, Logo, CutScene, 세 phase로 나누어 하위 method로 분리함으로써 코드 가독성 및 유지보수성을 향상시켰다.
+
+### `BadEndingManager.cs`, `GoodEndingManager.cs`
+* Basic Methods
+  * Split phase: 기존에는 BadEndingCoroutine()과 GoodEndingCoroutine() 하나로 모든 엔딩 영상의 단계를 진행했다. 이 부분을 각각 BadEndingCoroutine은 Escape, Police, Scoreboard, 세 phase로, GoodEndingCoroutine은 Escape, RunAway, Scoreboard, 세 phase로 나누어 하위 method로 분리함으로써 코드 가독성 및 유지보수성을 향상시켰다.
+* Encapsulation
+  * Extract class: 기존에는 `EndingManager.cs`에서 BadEnding 영상과 GoodEnding 영상을 모두 관리했다. `EndingManager.cs`를 `BadEndingManager.cs`와 `GoodEndingManager.cs`로 분리함으로써 코드 가독성 및 유지보수성을 향상시켰다.
+* Moving Features
+  * Move method / field: 기존에 `OpeningManager.cs`와 `EndingManager.cs`에서 관리하던 햄스터의 위치 설정 및 이동을 `CinematicHamsterController.cs`로 이동함으로써 코드 가독성 및 유지보수성을 향상시켰다.
+
+### `CinematicTownObject.cs`, `CinematicTrackObject.cs`, `CinematicCageObject.cs`, `CinematicCommonObject.cs`
+* Encapsulation
+  * Replace primitive with object: 기존에는 primitive type으로 존재하던 variable들을 Town, Track, Cage, Common, 총 네 주제로 분류하고 각각을 하나의 객체로 통합함으로써 코드 가독성 및 유지보수성을 향상시켰다.
+
 ### `CameraManager.cs`
-* Dealing with Inheritances (Collapse hierarchy)
-  * `CameraManager.cs`는 Cinematic Scene 작업 중 카메라 위치 Debugging 과정만을 위해 제작되었으므로 더 이상 아무런 기능도 사용되지 않기 때문에 삭제한다.
+* Dealing with Inheritances
+  * Dealing with Inheritances (Collapse hierarchy): `CameraManager.cs`는 Cinematic Scene 작업 중 카메라 위치 Debugging 과정만을 위해 제작되었으므로 더 이상 아무런 기능도 사용되지 않기 때문에 삭제한다.
 
 ## 3. PlayerAction
 

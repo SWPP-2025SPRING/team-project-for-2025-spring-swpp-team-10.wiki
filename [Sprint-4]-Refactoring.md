@@ -23,6 +23,8 @@ public class CinematicSceneManager : RuntimeSingleton<CinematicSceneManager>
         ...
     }
 
+    ...
+
     private void SkipCinematicScene()
     {
         if (_skip) return;
@@ -36,15 +38,117 @@ public class CinematicSceneManager : RuntimeSingleton<CinematicSceneManager>
 
 ### `OpeningManager.cs`
 * Basic Methods
-  * Split phase: 기존에는 OpeningCoroutine() 하나로 모든 오프닝 영상의 단계를 진행했다. 이 부분을 각각 House, Logo, CutScene, 세 phase로 나누어 하위 method로 분리함으로써 코드 가독성 및 유지보수성을 향상시켰다.
+  * Split phase: 기존에는 OpeningCoroutine() 하나로 모든 오프닝 영상의 단계를 진행했다. 이 부분을 각각 FadeIn, House, Logo, CutScene, FadeOut 다섯 phase로 나누어 하위 method로 분리함으로써 코드 가독성 및 유지보수성을 향상시켰다.
+```csharp
+// OpeningManager.cs
+public class OpeningManager : CinematicSequence
+{
+    ...
+    public override IEnumerator Run()
+    {
+        // FadeIn
+        FadeInScreen(initFadeInDuration);
+        StartCoroutine(FadeInBgm(BgmType.OpeningHouseBgm, initFadeInDuration));
+
+        // House
+        yield return House();
+        
+        // Logo
+        _camPool.ReturnObject(_currCam);
+        yield return Logo();
+        
+        // CutScene
+        yield return CutScene();
+        
+        // FadeOut
+        FadeOutScreen(cutSceneFadeOutDuration, Color.black);
+        yield return FadeOutBgm(cutSceneFadeOutDuration);
+        CinematicSceneManager.Instance.Load("MainScene");
+    }
+    ...
+}
+```
 
 ### `BadEndingManager.cs`, `GoodEndingManager.cs`
 * Basic Methods
-  * Split phase: 기존에는 BadEndingCoroutine()과 GoodEndingCoroutine() 하나로 모든 엔딩 영상의 단계를 진행했다. 이 부분을 각각 BadEndingCoroutine은 Escape, Police, Scoreboard, 세 phase로, GoodEndingCoroutine은 Escape, RunAway, Scoreboard, 세 phase로 나누어 하위 method로 분리함으로써 코드 가독성 및 유지보수성을 향상시켰다.
+  * Split phase: 기존에는 BadEndingCoroutine()과 GoodEndingCoroutine() 하나로 모든 엔딩 영상의 단계를 진행했다. 이 부분을 각각 BadEndingCoroutine은 FadeIn, Escape, Police, Cage, 네 phase로, GoodEndingCoroutine은 FadeIn, Escape, RunAway, Scoreboard, 네 phase로 나누어 하위 method로 분리함으로써 코드 가독성 및 유지보수성을 향상시켰다.
 * Encapsulation
   * Extract class: 기존에는 `EndingManager.cs`에서 BadEnding 영상과 GoodEnding 영상을 모두 관리했다. `EndingManager.cs`를 `BadEndingManager.cs`와 `GoodEndingManager.cs`로 분리함으로써 코드 가독성 및 유지보수성을 향상시켰다.
 * Moving Features
   * Move method / field: 기존에 `OpeningManager.cs`와 `EndingManager.cs`에서 관리하던 햄스터의 위치 설정 및 이동을 `CinematicHamsterController.cs`로 이동함으로써 코드 가독성 및 유지보수성을 향상시켰다.
+```csharp
+// BadEndingManager.cs
+public class BadEndingManager : CinematicSequence
+{
+    ...
+    // Basic Methods > Split phase
+    public override IEnumerator Run()
+    {
+        // FadeIn
+        FadeInScreen(initFadeInDuration);
+
+        // Escape
+        yield return Escape();
+        
+        // Police
+        FadeOutScreen(escapeFadeOutDuration, escapeFadeOutColor);
+        yield return new WaitForSeconds(escapeFadeOutDuration);
+        _camPool.ReturnObject(_currCam);
+        yield return Police();
+        
+        // Cage
+        FadeOutScreen(policeFadeOutDuration, Color.black);
+        yield return new WaitForSeconds(policeFadeOutDuration);
+        _camPool.ReturnObject(_currCam);
+        yield return Scoreboard();
+    }
+    ...
+}
+
+// GoodEndingManager.cs
+public class GoodEndingManager : CinematicSequence
+{
+    ...
+    // Basic Methods > Split phase
+    public override IEnumerator Run()
+    {
+        // FadeIn
+        FadeInScreen(initFadeInDuration);
+
+        // Escape
+        yield return Escape();
+        
+        // RunAway
+        FadeOutScreen(escapeFadeOutDuration, escapeFadeOutColor);
+        yield return new WaitForSeconds(escapeFadeOutDuration);
+        _camPool.ReturnObject(_currCam);
+        yield return RunAway();
+        
+        // Scoreboard
+        Scoreboard();
+    }
+    ...
+}
+
+// CinematicHamsterController.cs
+public class CinematicHamsterController : MonoBehaviour
+{
+    ...
+    // Moving Features > Move method/field
+    public void House()
+    {
+        transform.localPosition = logoStartPos;
+        transform.localRotation = Quaternion.Euler(logoStartRot);
+    }
+
+    public void Standup(float standUpDuration)
+    {
+        transform.DOLocalMove(logoEndPos, standUpDuration);
+        transform.DORotate(logoEndRot, standUpDuration);
+    }
+    ...
+}
+```
 
 ### `CinematicTownObject.cs`, `CinematicTrackObject.cs`, `CinematicCageObject.cs`, `CinematicCommonObject.cs`
 * Encapsulation

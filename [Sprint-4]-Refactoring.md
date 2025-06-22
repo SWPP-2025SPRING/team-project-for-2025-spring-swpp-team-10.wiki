@@ -116,14 +116,6 @@ float rotateFactor = 0.1f;
 float rotationSpeed = delta.magnitude * 36f;
 ```
 
-### Extract Class
-하나의 class가 너무 많은 데이터 저장 혹은 기능을 수행하고 있다면 여러 class로 분리
-```csharp
-PlayerMovementController.cs -> PlayerMovementController.cs, BallMovementController.cs, HamsterMovementController.cs
-PlayerWireController.cs.cs -> PlayerWireController.cs, BallWireController.cs, HamsterWireController.cs
-```
-
-
 ## [참고] Refactoring Approches별 구분
 
 ### Basic Methods
@@ -173,6 +165,8 @@ Encapsulation은 class의 내부 상태를 숨기고 외부 접근으로부터 �
   * 적용 script 목록
     * `PlayerMovementController.cs`를 `PlayerMovementController.cs`, `BallMovementController.cs`, `HamsterMovementController.cs`로 분리
     * `PlayerWireController.cs`를 `PlayerWireController.cs`, `BallWireController.cs`, `HamsterWireController.cs`로 분리
+    * 'GameManager.cs'를 'GameManager.cs', 'AudioManager.cs'로 분리
+
 
 ### Moving Features
 Moving Features는 정렬되지 않은 기능을 이동시킴으로써 책임 분담을 명확하게 하는 접근 방식이다. Moving Features를 통해 리팩토링된 script는 다음과 같다.
@@ -182,6 +176,7 @@ Moving Features는 정렬되지 않은 기능을 이동시킴으로써 책임 �
   * 적용 script 목록
     * 과거에는 모든 부스터 로직을 PlayerMovementController.cs에서 했으나, 부스터 세부 로직을 BallMovementController.cs로 옮겼다.
     그와 함께 `private float burstBoostPower, private float sustainedBoostPower` 변수도 해당 클래스로 옮겼다.
+    * 과거에는 오디오 소스의 최종 재생을 GameManger.cs에서, 그 외 audio looping 등의 세부적인 구현은 PlayerManager.cs 등 그것을 필요로 하는 클래스에서 직접 구현하여 구현하였으나, 오디오와 관련된 모든 로직을 AudioManager.cs로 옮겼다. sfxSource, bgmSource와 playBGM(), playSFX() 등이 해당 클래스로 옮겨졌다.
 ```csharp
 PlayerMovementController.cs
 // 즉발성 부스트 활성화

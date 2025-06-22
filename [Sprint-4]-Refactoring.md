@@ -34,6 +34,41 @@ public class CinematicSceneManager : RuntimeSingleton<CinematicSceneManager>
         _cinematicSequence.Skip();
     }
 }
+
+// CinematicTownObject.cs
+public class CinematicTownObject
+{
+    public Transform Transform;
+    public CinematicHamsterController Hamster;
+    public GameObject Police, Lights;
+}
+
+// CinematicTrackObject.cs
+public class CinematicTrackObject
+{
+    public Transform Transform;
+    public CinematicHamsterController Hamster;
+}
+
+// CinematicCageObject.cs
+public class CinematicCageObject
+{
+    public Transform Transform;
+}
+
+// CinematicCommonObject.cs
+public class CinematicCommonObject
+{
+    public GameObject FadePanel;
+    public Image FadePanelImg;
+    public GameObject CamPrefab;
+    public GameObject OpeningCanvas, Logo;
+    public RectTransform[] Paddings;
+    public GameObject[] Covers;
+    public GameObject EndingCanvas, Scoreboard;
+    public GameObject Receipt;
+    public Image ReceiptImg;
+}
 ```
 
 ### `OpeningManager.cs`
@@ -149,10 +184,6 @@ public class CinematicHamsterController : MonoBehaviour
     ...
 }
 ```
-
-### `CinematicTownObject.cs`, `CinematicTrackObject.cs`, `CinematicCageObject.cs`, `CinematicCommonObject.cs`
-* Encapsulation
-  * Replace primitive with object: 기존에는 primitive type으로 존재하던 variable들을 Town, Track, Cage, Common, 총 네 주제로 분류하고 각각을 하나의 객체로 통합함으로써 코드 가독성 및 유지보수성을 향상시켰다.
 
 ### `CameraManager.cs`
 * Dealing with Inheritances

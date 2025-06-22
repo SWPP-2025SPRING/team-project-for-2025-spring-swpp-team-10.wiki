@@ -6,6 +6,7 @@ SafeBoxWarningController 클래스는 게임 내 특정 안전 금고 구역의 
 #### 1.1.1 테스트 목적 및 시나리오
 
 SafeBoxWarningController 컴포넌트의 비공개 메서드 SetObjectActive()가
+
 - 지정된 GameObject 배열에 대해 활성화/비활성화 상태를 정확히 변경하는지
 - 지정된 Collider 배열에 대해 활성화 상태를 올바르게 조작하는지를 검증한다.
 이 테스트는 내부 상태 변경 로직이 의도대로 동작하는지 검증해 컴포넌트의 안정성과 신뢰성을 확보하는 데 목적이 있다.
@@ -16,7 +17,8 @@ SafeBoxWarningController 컴포넌트의 비공개 메서드 SetObjectActive()�
 SetUp과 TearDown 메서드를 통해 테스트에 필요한 GameObject와 컴포넌트를 생성 및 초기화/파괴하며, 리플렉션을 활용해 비공개 필드에 테스트용 배열을 주입한다.
 
 ##### 초기화 및 리플렉션 활용
-```
+
+```csharp
 [SetUp]
 public void SetUp()
 {
@@ -43,9 +45,11 @@ public void SetUp()
     SetPrivateArray("inactiveCols", new[] { _inactiveCol1 });
 }
 ```
+
 테스트 대상이 되는 오브젝트와 콜라이더를 생성하고, 활성화 상태가 서로 다른 GameObject, Collider를 생성한다. 리플렉션으로 비공개 배열 필드에 각각 할당해 내부 상태를 준비한다.
 
 ##### GameObject, Collider 활성화/비활성화 테스트
+
 ```
 [Test]
 public void SetObjectActive_SetsStatesCorrectly()
@@ -61,9 +65,11 @@ public void SetObjectActive_SetsStatesCorrectly()
     Assert.IsFalse(_inactiveCol1.enabled);
 }
 ```
+
 활성화/비활성화 및 콜라이더 활성화 상태가 예상대로 변경되었는지 검증한다.
 
 ##### 옵저버 통지 확인
+
 ```
 [Test]
 public void WarningEvent_IsInvoked_WhenStartWarningCalled()
@@ -79,9 +85,11 @@ public void WarningEvent_IsInvoked_WhenStartWarningCalled()
     Assert.IsTrue(_eventCalled);
 }
 ```
+
 옵저버 패턴이 제대로 호출되었는지를 확인하기 위해 _eventCalled bool값을 추적한다.
 
 #### 1.1.3 개선 및 보완 사항
+
 - 입력 배열에 다수의 객체를 넣어 복합 케이스 테스트 추가 가능
 - 예외 처리 케이스(예: null 배열, 비어있는 배열) 테스트 보완
 - UI나 다른 컴포넌트와의 상호작용 검증을 위한 통합 테스트로 확장 가능
@@ -92,16 +100,18 @@ public void WarningEvent_IsInvoked_WhenStartWarningCalled()
 
 DialogueUIControllerTests는 화면에 표시되는 대화 UI의 핵심 로직을 검증하는 데 목적이 있다.
 주요 시나리오는 다음과 같다:
- * `InitDialogue()` 메서드가 호출될 때, 화면 해상도와 최대 대화 개수, 대화 블록 높이 등에 따라 각 대화 블록이 배치될 간격(`_offset`)이 정확하게 계산되는지 검증한다. 여러 조건 상에서 UI가 깨지지 않고 일관된 레이아웃을 유지하고자 할 때 중요하다.
- * `ClearDialogue()` 메서드가 호출될 때, 현재 화면에 떠 있는 모든 대화 블록을 제거하고, 대화 표시와 관련된 coroutine을 안전하게 제거하는지 검증한다. 이를 통해 리소스를 정리하고, 메모리 누수를 방지하며, 컴포넌트의 상태를 깨끗하게 초기화하는 기능을 보장한다.
+
+* `InitDialogue()` 메서드가 호출될 때, 화면 해상도와 최대 대화 개수, 대화 블록 높이 등에 따라 각 대화 블록이 배치될 간격(`_offset`)이 정확하게 계산되는지 검증한다. 여러 조건 상에서 UI가 깨지지 않고 일관된 레이아웃을 유지하고자 할 때 중요하다.
+* `ClearDialogue()` 메서드가 호출될 때, 현재 화면에 떠 있는 모든 대화 블록을 제거하고, 대화 표시와 관련된 coroutine을 안전하게 제거하는지 검증한다. 이를 통해 리소스를 정리하고, 메모리 누수를 방지하며, 컴포넌트의 상태를 깨끗하게 초기화하는 기능을 보장한다.
 
 #### 1.2.2 테스트 구조 및 코드 설명
+
 Setup과 TearDown에서 각 테스트마다 독립적인 환경을 구축하고 해제한다.
 리플렉션을 사용하여 비공개 필드에 접근하고 값을 검증하는 방식을 사용한다.
 
 ##### UI 요소 초기화
 
-```
+```csharp
 [SetUp]
 public void SetUp()
 {
@@ -122,9 +132,9 @@ public void SetUp()
 
 SetUp에서 테스트 대상인 DialogueController와 해당 클래스가 의존하는 _dialoguePrefab을 생성한다. 이후 SetPrivateField 헬퍼 메서드를 통해 컨트롤러의 내부 상태를 테스트 시나리오에 맞게 설정한다.
 
-#####대화 간격 계산 테스트
+##### 대화 간격 계산 테스트
 
-```
+```csharp
 [Test]
 public void InitDialogue_CalculatesOffsetCorrectly()
 {
@@ -148,7 +158,7 @@ public void InitDialogue_CalculatesOffsetCorrectly()
 
 ##### 대화 초기화 기능 테스트
 
-```
+```csharp
 [Test]
 public void ClearDialogue_StopsCoroutinesAndClearsBlockList()
 {
@@ -169,7 +179,6 @@ public void ClearDialogue_StopsCoroutinesAndClearsBlockList()
 
 컨트롤러가 대화 블록 목록과 실행중인 코루틴을 가지고 있는 상태를 만든 후, ClearDialogue()를 호출했을 때 이들이 모두 정리되는지를 확인한다.
 
-
 ### 1.3 InteractionDialogue
 
 #### 1.3.1 테스트 목적 및 시나리오
@@ -177,17 +186,19 @@ public void ClearDialogue_StopsCoroutinesAndClearsBlockList()
 InteractionDialogueControllerTests는 플레이어의 특정 행동(트리거 발동 등)이나 조건에 따라 대화를 시작시키는 InteractionDialogueController의 핵심 로직을 검증하는 데 목적이 있다. 이 테스트는 복잡한 싱글톤 매니저(UIManager 등)에 대한 의존성을 격리하고 컴포넌트 자체의 조건부 로직이 정확히 동작하는지를 확인한다.
 
 주요 시나리오는 다음과 같다:
- * 컨트롤러의 DoDialogue() 메서드가 호출되었을 때 , 설정된 대화 유형에 맞는 UIManager의 함수를 올바르게 호출하는지 확인한다.
- * 플레이어가 트리거에 진입했을 때, 현재 게임의 진행 상태(가장 마지막에 도달한 체크포인트)가 컨트롤러에 설정된 활성화 범위 내에 있을 때만 대화가 시작되는지 검증한다. 반대로, 활성화 범위 밖에 있을 때는 대화가 시작되지 않아야 한다.
+
+* 컨트롤러의 DoDialogue() 메서드가 호출되었을 때 , 설정된 대화 유형에 맞는 UIManager의 함수를 올바르게 호출하는지 확인한다.
+* 플레이어가 트리거에 진입했을 때, 현재 게임의 진행 상태(가장 마지막에 도달한 체크포인트)가 컨트롤러에 설정된 활성화 범위 내에 있을 때만 대화가 시작되는지 검증한다. 반대로, 활성화 범위 밖에 있을 때는 대화가 시작되지 않아야 한다.
 
 이를 통해 컴포넌트의 핵심 책임인 '조건부 대화 실행'이 다양한 상황 속에서 예측대로 동작하고 있음을 보장할 수 있다.
 
 #### 1.3.2 테스트 구조 및 코드 설명
+
 외부 의존성을 제어하기 위하여 모의(Mock) 객체와 리플렉션을 이용한 싱글톤 인스턴스 교체 기법을 사용한다.
 
 ##### 모의 객체 및 싱글톤 교체
 
-```
+```csharp
 [SetUp]
 public void SetUp()
 {
@@ -217,9 +228,9 @@ public void TearDown()
 
 SetUp에서 기존 싱글톤 인스턴스를 변수에 저장한 뒤, 리플렉션을 사용하여 싱글톤 클래스의 _instance 필드를 테스트용 모의 객체로 교체한다. TearDown에서는 원래의 인스턴스로 복원하여 다른 테스트에 영향을 주지 않도록 한다. TestUIManager는 호출된 메서드를 추적하기 위한 boolean 플래그(WasDodialogueCalled)를 가지고 있다.
 
-#####체크포인트 조건 테스트
+##### 체크포인트 조건 테스트
 
-```
+```csharp
 [Test]
 public void OnTriggerEnter_Triggers_WhenInsideCheckpointRange()
 {
@@ -243,6 +254,7 @@ public void OnTriggerEnter_Triggers_WhenInsideCheckpointRange()
     Assert.IsTrue(_testUIManager.WasDoDialogueCalled_Index);
 }
 ```
+
 SetPrivateField를 이용해 컨트롤러의 내부 상태(체크포인트 활성화 범위 등)를 조작하고, MockCheckpointManager를 통해 현재 게임 진행률을 시뮬레이션한다. 이후 OnTriggerEnter를 리플렉션으로 호출하고, 그 결과가 TestUIManager의 플래그에 올바르게 기록되었는지를 검증함으로써 조건부 로직의 정확성을 확인한다.
 
 ## 2. IntegrationTests
@@ -279,3 +291,5 @@ public void ApplyGoldenSkin_ShouldChangeSkinByENum()
 ```
 
 - ApplySkin() 메서드를 통해 HamsterSkinType이 정상적으로 갱신되었는지 확인
+
+# 3. Code Coverage

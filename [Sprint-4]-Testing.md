@@ -48,6 +48,15 @@ public void SetUp()
 
 테스트 대상이 되는 오브젝트와 콜라이더를 생성하고, 활성화 상태가 서로 다른 GameObject, Collider를 생성한다. 리플렉션으로 비공개 배열 필드에 각각 할당해 내부 상태를 준비한다.
 
+#### 오브젝트 파괴
+```
+[TearDown]
+public void TearDown()
+{
+    Object.DestroyImmediate(_obj);
+}
+```
+
 ##### GameObject, Collider 활성화/비활성화 테스트
 
 ```

@@ -122,7 +122,7 @@ public void SetUp()
 
 SetUp에서 테스트 대상인 DialogueController와 해당 클래스가 의존하는 _dialoguePrefab을 생성한다. 이후 SetPrivateField 헬퍼 메서드를 통해 컨트롤러의 내부 상태를 테스트 시나리오에 맞게 설정한다.
 
-##### 대화 간격 계산 테스트
+#####대화 간격 계산 테스트
 
 ```
 [Test]

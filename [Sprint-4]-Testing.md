@@ -174,7 +174,76 @@ public void ClearDialogue_StopsCoroutinesAndClearsBlockList()
 
 #### 1.3.1 테스트 목적 및 시나리오
 
+InteractionDialogueControllerTests는 플레이어의 특정 행동(트리거 발동 등)이나 조건에 따라 대화를 시작시키는 InteractionDialogueController의 핵심 로직을 검증하는 데 목적이 있다. 이 테스트는 복잡한 싱글톤 매니저(UIManager 등)에 대한 의존성을 격리하고 컴포넌트 자체의 조건부 로직이 정확히 동작하는지를 확인한다.
+
+주요 시나리오는 다음과 같다:
+ * 컨트롤러의 DoDialogue() 메서드가 호출되었을 때 , 설정된 대화 유형에 맞는 UIManager의 함수를 올바르게 호출하는지 확인한다.
+ * 플레이어가 트리거에 진입했을 때, 현재 게임의 진행 상태(가장 마지막에 도달한 체크포인트)가 컨트롤러에 설정된 활성화 범위 내에 있을 때만 대화가 시작되는지 검증한다. 반대로, 활성화 범위 밖에 있을 때는 대화가 시작되지 않아야 한다.
+
+이를 통해 컴포넌트의 핵심 책임인 '조건부 대화 실행'이 다양한 상황 속에서 예측대로 동작하고 있음을 보장할 수 있다.
+
 #### 1.3.2 테스트 구조 및 코드 설명
+외부 의존성을 제어하기 위하여 모의(Mock) 객체와 리플렉션을 이용한 싱글톤 인스턴스 교체 기법을 사용한다.
+
+##### 모의 객체 및 싱글톤 교체
+
+```
+[SetUp]
+public void SetUp()
+{
+    // ... 컨트롤러 객체 생성 ...
+
+    // 기존 매니저 인스턴스 백업
+    _originalUIManagerInstance = UIManager.Instance;
+    // ... 다른 매니저들도 백업 ...
+
+    // 테스트용 모의 객체 생성 (TestUIManager, MockPlayerManager 등)
+    _testUIManager = uiManagerObj.AddComponent<TestUIManager>();
+    // ...
+
+    // 리플렉션으로 싱글톤의 private static _instance 필드를 모의 객체로 교체
+    typeof(RuntimeSingleton<UIManager>).GetField("_instance", ...).SetValue(null, _testUIManager);
+    // ... 다른 매니저들도 교체 ...
+}
+
+[TearDown]
+public void TearDown()
+{
+    // 테스트 종료 후, 백업해둔 원래 인스턴스로 복원
+    typeof(RuntimeSingleton<UIManager>).GetField("_instance", ...).SetValue(null, _originalUIManagerInstance);
+    // ...
+}
+```
+
+SetUp에서 기존 싱글톤 인스턴스를 변수에 저장한 뒤, 리플렉션을 사용하여 싱글톤 클래스의 _instance 필드를 테스트용 모의 객체로 교체한다. TearDown에서는 원래의 인스턴스로 복원하여 다른 테스트에 영향을 주지 않도록 한다. TestUIManager는 호출된 메서드를 추적하기 위한 boolean 플래그(WasDodialogueCalled)를 가지고 있다.
+
+#####체크포인트 조건 테스트
+
+```
+[Test]
+public void OnTriggerEnter_Triggers_WhenInsideCheckpointRange()
+{
+    // Arrange: 컨트롤러와 모의 객체 설정
+    // 대화가 3~5번 체크포인트 사이에서만 활성화되도록 설정
+    SetPrivateField("dialogueEnableStartCheckpoint", ...Three);
+    SetPrivateField("dialogueEnableEndCheckpoint", ...Five);
+    // 현재 체크포인트를 3번으로 모의 설정
+    _mockCheckpointManager.SetMockIndex(3);
+    SetPrivateField("isTrigger", true); // 트리거 모드 활성화
+
+    // 테스트용 플레이어 객체 생성
+    var player = new GameObject("Player") { tag = "Player" };
+    player.AddComponent<CapsuleCollider>();
+
+    // Act: 리플렉션으로 private 메서드인 OnTriggerEnter를 강제 호출
+    var methodInfo = typeof(InteractionDialogueController).GetMethod("OnTriggerEnter", ...);
+    methodInfo.Invoke(_controller, new object[] { player.GetComponent<Collider>() });
+
+    // Assert: UIManager의 대화 호출 메서드가 실행되었는지 boolean 플래그로 확인
+    Assert.IsTrue(_testUIManager.WasDoDialogueCalled_Index);
+}
+```
+SetPrivateField를 이용해 컨트롤러의 내부 상태(체크포인트 활성화 범위 등)를 조작하고, MockCheckpointManager를 통해 현재 게임 진행률을 시뮬레이션한다. 이후 OnTriggerEnter를 리플렉션으로 호출하고, 그 결과가 TestUIManager의 플래그에 올바르게 기록되었는지를 검증함으로써 조건부 로직의 정확성을 확인한다.
 
 ## 2. IntegrationTests
 

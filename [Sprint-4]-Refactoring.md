@@ -116,6 +116,78 @@ float rotateFactor = 0.1f;
 float rotationSpeed = delta.magnitude * 36f;
 ```
 
+## 4. Audio
+### `AudioManager.cs`
+  * Extract Class / Move Method, Move Field
+    * 기존에는 게임의 전반적인 상태를 관리하는 `GameManager.cs`에서 오디오 시스템을 함께 관리하고 있었기 때문에, `GameManager.cs`에서는 bgm/sfx 재생, 볼륨/피치 조절, 오디오 데이터 저장 등 audio system에 대한 너무 많은 책임을 가지게 되었다. 이는 `GameManager.cs`의 본래 목적을 모호하게 하고 유지보수를 어렵게 하는 원인이었다.
+    * `GamaManager.cs`에서 오디오와 관련된 모든 기능을 분리하여 오직 오디오 시스템만을 관리하는 클래스 `AudioManager.cs`를 새롭 추출하였다.
+    * `GameManager.cs`와 `PlayerManager.cs` 등에 흩어져 있던 오디오 관련 필드(`sfxDict`, `'bgmSource` 등)와 메서드(`playSfx()`, 'playBGM()` 등)를 모두 `Audiomanager.cs`로 분리시켜 책임 분담을 명확히 하였다. 
+  * 오디오 재생 로직 분리 및 역할 정의
+    * 위치와 무관한 효과음을 `playSfx2D`로, 특정 위치에서 발생해야 하는 효과음을 `playSfxAtPosition`에서 재생하도록 분리하였다.
+    
+
+```
+#region --- SFX 제어 ---
+    /// <summary>
+    /// 지정된 월드 위치에서 3D 효과음을 한번 재생합니다.
+    /// </summary>
+    public void PlaySfxAtPosition(AudioSystem.SfxType sfxType, Vector3 position)
+    {
+        if (sfxDict.TryGetValue(sfxType, out AudioClip clip))
+        {
+            AudioSource source = GetAvailableSfxPoolSource();
+            source.transform.position = position;
+            source.PlayOneShot(clip, SfxVolume);
+        }
+    }
+
+    /// <summary>
+    /// 위치와 상관없는 2D 효과음을 한번 재생합니다. (주로 UI용)
+    /// volumeRate는 현재 설정된 SFX 볼륨에 대한 비율로 효과음을 재생합니다.
+    /// 최종 volume은 0에서 1 사이의 절대적인 볼륨 값입니다.
+    /// </summary>
+    public void PlaySfx2D(AudioSystem.SfxType sfxType, float volumeRate = 1)
+    {
+        if (sfxDict.TryGetValue(sfxType, out AudioClip clip))
+        {
+            float _sfxVolume = Mathf.Clamp01(SfxVolume * volumeRate);
+            sfxSource2D.PlayOneShot(clip, _sfxVolume);
+        }
+    }
+```
+
+    * 특정 객체에 귀속되어서 계속 재생되어야 하는 사운드는 해당 객체(`playerManager` 등)가 자신의 `AudioSource`를 `AudioManager`에게 넘겨 제어권을 위임하는 방식으로 구현하였다.
+
+```
+
+    /// <summary>
+    /// 외부 AudioSource를 사용하여 루프 사운드를 재생합니다. (플레이어 부스터 등)
+    /// </summary>
+    public void PlayLoopingSfx(AudioSource source, AudioSystem.SfxType sfxType)
+    {
+        if (source == null || !sfxDict.TryGetValue(sfxType, out AudioClip clip)) return;
+
+        // 이미 재생 중이라면 중단
+        if (source.isPlaying) return;
+        
+        // 기존 페이드 트윈이 있다면 중단
+        if(loopingTweens.ContainsKey(source))
+        {
+            loopingTweens[source]?.Kill();
+            loopingTweens.Remove(source);
+        }
+
+        source.clip = clip;
+        source.loop = true;
+        source.volume = 0; // 0에서 시작하여 페이드 인
+        source.Play();
+        
+        Tween fadeTween = source.DOFade(SfxVolume, AUDIO_FADE_DURATION);
+        loopingTweens[source] = fadeTween;
+    }
+```
+
+
 ## [참고] Refactoring Approches별 구분
 
 ### Basic Methods

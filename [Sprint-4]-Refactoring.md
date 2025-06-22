@@ -165,7 +165,7 @@ Encapsulation은 class의 내부 상태를 숨기고 외부 접근으로부터 �
   * 적용 script 목록
     * `PlayerMovementController.cs`를 `PlayerMovementController.cs`, `BallMovementController.cs`, `HamsterMovementController.cs`로 분리
     * `PlayerWireController.cs`를 `PlayerWireController.cs`, `BallWireController.cs`, `HamsterWireController.cs`로 분리
-    * 'GameManager.cs'를 'GameManager.cs', 'AudioManager.cs'로 분리
+    * `GameManager.cs`를 `GameManager.cs`, `AudioManager.cs`로 분리
 
 
 ### Moving Features

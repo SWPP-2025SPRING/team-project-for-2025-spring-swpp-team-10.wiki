@@ -121,7 +121,7 @@ float rotationSpeed = delta.magnitude * 36f;
   * Extract Class / Move Method, Move Field
     * 기존에는 게임의 전반적인 상태를 관리하는 `GameManager.cs`에서 오디오 시스템을 함께 관리하고 있었기 때문에, `GameManager.cs`에서는 bgm/sfx 재생, 볼륨/피치 조절, 오디오 데이터 저장 등 audio system에 대한 너무 많은 책임을 가지게 되었다. 이는 `GameManager.cs`의 본래 목적을 모호하게 하고 유지보수를 어렵게 하는 원인이었다.
     * `GamaManager.cs`에서 오디오와 관련된 모든 기능을 분리하여 오직 오디오 시스템만을 관리하는 클래스 `AudioManager.cs`를 새롭 추출하였다.
-    * `GameManager.cs`와 `PlayerManager.cs` 등에 흩어져 있던 오디오 관련 필드(`sfxDict`, `'bgmSource` 등)와 메서드(`playSfx()`, 'playBGM()` 등)를 모두 `Audiomanager.cs`로 분리시켜 책임 분담을 명확히 하였다. 
+    * `GameManager.cs`와 `PlayerManager.cs` 등에 흩어져 있던 오디오 관련 필드(`sfxDict`, `bgmSource` 등)와 메서드(`playSfx()`, `playBGM()` 등)를 모두 `Audiomanager.cs`로 분리시켜 책임 분담을 명확히 하였다. 
   * 오디오 재생 로직 분리 및 역할 정의
     * 위치와 무관한 효과음을 `playSfx2D`로, 특정 위치에서 발생해야 하는 효과음을 `playSfxAtPosition`에서 재생하도록 분리하였다.
     
@@ -156,7 +156,7 @@ float rotationSpeed = delta.magnitude * 36f;
     }
 ```
 
-    * 특정 객체에 귀속되어서 계속 재생되어야 하는 사운드는 해당 객체(`playerManager` 등)가 자신의 `AudioSource`를 `AudioManager`에게 넘겨 제어권을 위임하는 방식으로 구현하였다.
+* 특정 객체에 귀속되어서 계속 재생되어야 하는 사운드는 해당 객체(`playerManager` 등)가 자신의 `AudioSource`를 `AudioManager`에게 넘겨 제어권을 위임하는 방식으로 구현하였다.
 
 ```
 

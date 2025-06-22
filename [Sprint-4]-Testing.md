@@ -86,6 +86,96 @@ public void WarningEvent_IsInvoked_WhenStartWarningCalled()
 - 예외 처리 케이스(예: null 배열, 비어있는 배열) 테스트 보완
 - UI나 다른 컴포넌트와의 상호작용 검증을 위한 통합 테스트로 확장 가능
 
+### 1.2 DialogueUIControllerTests
+
+#### 1.2.1 테스트 목적 및 시나리오
+
+DialogueUIControllerTests는 화면에 표시되는 대화 UI의 핵심 로직을 검증하는 데 목적이 있다.
+주요 시나리오는 다음과 같다:
+ * `InitDialogue()` 메서드가 호출될 때, 화면 해상도와 최대 대화 개수, 대화 블록 높이 등에 따라 각 대화 블록이 배치될 간격(`_offset`)이 정확하게 계산되는지 검증한다. 여러 조건 상에서 UI가 깨지지 않고 일관된 레이아웃을 유지하고자 할 때 중요하다.
+ * `ClearDialogue()` 메서드가 호출될 때, 현재 화면에 떠 있는 모든 대화 블록을 제거하고, 대화 표시와 관련된 coroutine을 안전하게 제거하는지 검증한다. 이를 통해 리소스를 정리하고, 메모리 누수를 방지하며, 컴포넌트의 상태를 깨끗하게 초기화하는 기능을 보장한다.
+
+#### 1.2.2 테스트 구조 및 코드 설명
+Setup과 TearDown에서 각 테스트마다 독립적인 환경을 구축하고 해제한다.
+리플렉션을 사용하여 비공개 필드에 접근하고 값을 검증하는 방식을 사용한다.
+
+##### UI 요소 초기화
+
+```
+[SetUp]
+public void SetUp()
+{
+    // DialogueUIController와 필요한 컴포넌트들 생성
+    _controllerObj = new GameObject("DialogueUIController");
+    _controller = _controllerObj.AddComponent<DialogueUIController>();
+
+    // 대화 블록 Prefab 모의 객체 생성
+    _dialoguePrefab = new GameObject("DialoguePrefab");
+    // ... Prefab에 필요한 컴포넌트 추가 ...
+
+    // 리플렉션을 사용하여 비공개 필드에 테스트 값 주입
+    SetPrivateField("dialoguePrefab", _dialoguePrefab);
+    SetPrivateField("maxDialogueNum", 5);
+    // ... 기타 설정값 주입 ...
+}
+```
+
+SetUp에서 테스트 대상인 DialogueController와 해당 클래스가 의존하는 _dialoguePrefab을 생성한다. 이후 SetPrivateField 헬퍼 메서드를 통해 컨트롤러의 내부 상태를 테스트 시나리오에 맞게 설정한다.
+
+##### 대화 간격 계산 테스트
+
+```
+[Test]
+public void InitDialogue_CalculatesOffsetCorrectly()
+{
+    // Arrange: UI 요소들의 크기 설정
+    _controllerObj.GetComponent<RectTransform>().sizeDelta = new Vector2(1920, 1080);
+    _dialoguePrefab.GetComponent<RectTransform>().sizeDelta = new Vector2(800, 100);
+    
+    // 기대값 직접 계산
+    float expectedOffset = (1080f - 100f * 5f) / (5f - 1f) + 100f;
+
+    // Act: 테스트할 메서드 호출
+    _controller.InitDialogue();
+
+    // Assert: 리플렉션으로 실제 계산된 값을 가져와 기대값과 비교
+    float actualOffset = GetPrivateField<float>("_offset");
+    Assert.AreEqual(expectedOffset, actualOffset, 0.01f, ...);
+}
+```
+
+특정 해상도와 prefab 크기를 가정하고, InitDialogue()를 호출한 후 내부 비공개 필드인 _offset 값이 수학적으로 기대되는 값과 일치하는지 검증한다.
+
+##### 대화 초기화 기능 테스트
+
+```
+[Test]
+public void ClearDialogue_StopsCoroutinesAndClearsBlockList()
+{
+    // Arrange: 컨트롤러 내부에 임의의 대화 블록과 코루틴이 실행 중인 상태를 만듦
+    var blockList = GetPrivateField<List<DialogueBlockController>>("_blockControllers");
+    blockList.Add(...);
+    var fakeCoroutine = _controller.StartCoroutine(FakeCoroutine());
+    SetPrivateField("_dialogueCoroutine", fakeCoroutine);
+
+    // Act: 초기화 메서드 호출
+    _controller.ClearDialogue();
+
+    // Assert: 리스트가 비워졌는지, 코루틴 참조가 null이 되었는지 확인
+    Assert.AreEqual(0, blockList.Count, ...);
+    Assert.IsNull(GetPrivateField<Coroutine>("_dialogueCoroutine"), ...);
+}
+```
+
+컨트롤러가 대화 블록 목록과 실행중인 코루틴을 가지고 있는 상태를 만든 후, ClearDialogue()를 호출했을 때 이들이 모두 정리되는지를 확인한다.
+
+
+### 1.3 InteractionDialogue
+
+#### 1.3.1 테스트 목적 및 시나리오
+
+#### 1.3.2 테스트 구조 및 코드 설명
+
 ## 2. IntegrationTests
 
 ### 2.1 SkinUIControllerIntegrationTests
